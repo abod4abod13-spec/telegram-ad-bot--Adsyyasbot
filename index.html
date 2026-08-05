@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adsgram Ad</title>
+    <script src="https://sad.adsgram.ai/js/adsgram.min.js"></script>
+</head>
+<body style="background-color: #121212; color: white; text-align: center; padding-top: 50px;">
+    <h3>جاري تحميل الإعلان...</h3>
+
+    <script>
+        // إعداد الإعلان باستخدام UnitID الخاص بك
+        const AdController = window.Adsgram.init({ blockId: "bot-41397" });
+
+        AdController.show().then((result) => {
+            // عند إكمال الإعلان بنجاح
+            alert("تم مشاهدة الإعلان بنجاح! شكراً لك.");
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.close();
+            }
+        }).catch((result) => {
+            // في حال تم إغلاق الإعلان أو حدث خطأ
+            alert("لم يتم إكمال مشاهدة الإعلان.");
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.close();
+            }
+        });
+    </script>
+</body>
+</html>
