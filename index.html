@@ -2,137 +2,248 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مركز الإعلانات والأرباح</title>
-    <!-- استدعاء مكتبة التليجرام الرسمية -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مركز الأرباح والمكافآت</title>
+    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- استدعاء مكتبة Adsgram -->
-    <script src="https://sad.adsgram.ai/js/adsgram.min.js"></script>
+    <!-- Adsgram SDK -->
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent-color: #38bdf8;
-            --text-color: #ffffff;
-            --btn-green: #22c55e;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
         }
 
         body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
             margin: 0;
-            padding: 20px;
+            padding: 20px 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             box-sizing: border-box;
+            user-select: none;
         }
 
-        .container {
-            width: 100%;
-            max-width: 400px;
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        .header {
             text-align: center;
+            margin-bottom: 25px;
         }
 
-        h2 {
-            margin-top: 0;
-            font-size: 22px;
-            color: var(--accent-color);
+        .header h1 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        p {
+        .header p {
             font-size: 14px;
-            color: #94a3b8;
-            line-height: 1.5;
+            color: var(--text-sub);
+            margin: 0;
         }
 
-        .btn {
-            background-color: var(--accent-color);
-            color: #0f172a;
+        .stats-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px 25px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-title {
+            font-size: 12px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-value {
+            font-size: 28px;
             font-weight: bold;
-            border: none;
-            padding: 14px 20px;
-            margin: 10px 0;
-            width: 100%;
-            border-radius: 12px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: transform 0.2s, background-color 0.2s;
+            color: var(--accent-green);
+            margin-top: 5px;
         }
 
-        .btn:active {
+        .actions-container {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-card:active {
             transform: scale(0.98);
         }
 
-        .btn-reward {
-            background-color: var(--btn-green);
+        .btn-card.primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+        }
+
+        .btn-card.secondary {
+            background: linear-gradient(135deg, #059669, #047857);
+            border: none;
+        }
+
+        .btn-info {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .btn-title {
+            font-size: 16px;
+            font-weight: bold;
             color: #ffffff;
         }
 
-        #status-box {
-            margin-top: 15px;
-            padding: 12px;
+        .btn-desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 4px;
+        }
+
+        .btn-icon {
+            font-size: 28px;
+            margin-left: 10px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
             border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        #status-msg {
+            margin-top: 20px;
             font-size: 13px;
-            word-break: break-word;
+            color: var(--text-sub);
+            text-align: center;
+            min-height: 20px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h2>🚀 بوابة مشاهدة الإعلانات</h2>
-        <p>اختر نوع الإعلان لمشاهدته ودعم البوت للحصول على أعلى معدل أرباح (CPM):</p>
-
-        <!-- زر مشاهدة إعلان فيديو بمكافأة (أعلى CPM) -->
-        <button class="btn btn-reward" onclick="showRewardAd()">🎬 مشاهدة إعلان فيديو (مكافأة)</button>
-        
-        <!-- زر مشاهدة إعلان عام -->
-        <button class="btn" onclick="showGeneralAd()">📢 مشاهدة إعلان سريع</button>
-
-        <div id="status-box">جاهز للعرض... اضغط على أحد الأزرار أعلاه.</div>
+    <div class="header">
+        <h1>🚀 مركز المهام والمكافآت</h1>
+        <p>شاهد الإعلانات وادعم البوت لتحصيل المكافآت</p>
     </div>
 
+    <div class="stats-card">
+        <div class="stats-title">إجمالي المكافآت المُكتمَلة</div>
+        <div class="stats-value" id="reward-count">0</div>
+    </div>
+
+    <div class="actions-container">
+        
+        <!-- النوع الأول: إعلان Mini App (Reward Video - ID: 41404) -->
+        <div class="btn-card primary" onclick="showRewardAd()">
+            <div style="display: flex; align-items: center;">
+                <span class="btn-icon">🎬</span>
+                <div class="btn-info">
+                    <span class="btn-title">شاهد فيديو واستلم مكافأة</span>
+                    <span class="btn-desc">إعلان فيديو عالي العائد (CPM)</span>
+                </div>
+            </div>
+            <span class="badge">+100 نقطة</span>
+        </div>
+
+        <!-- النوع الثاني: إعلان Bot المباشر (Direct Bot Link - ID: bot-41397) -->
+        <div class="btn-card secondary" onclick="showBotAd()">
+            <div style="display: flex; align-items: center;">
+                <span class="btn-icon">⚡</span>
+                <div class="btn-info">
+                    <span class="btn-title">إعلان سريع (شات)</span>
+                    <span class="btn-desc">فتح رابط الإعلان المباشر للبوت</span>
+                </div>
+            </div>
+            <span class="badge">+50 نقطة</span>
+        </div>
+
+    </div>
+
+    <div id="status-msg">اختر إحدى المهام أعلاه للبدء</div>
+
     <script>
-        // تهيئة واجهة التليجرام
-        if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.ready();
-            window.Telegram.WebApp.expand();
-        }
+        // تهيئة Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // توسيع الشاشة بالكامل
 
-        const statusBox = document.getElementById('status-box');
+        // تهيئة Adsgram للنوع الأول (Mini App Block ID: 41404)
+        const AdController = window.Adsgram.init({ blockId: "41404" });
 
-        // إعداد مشغل Adsgram برقم البلوك الخاص بك
-        // تم تفعيل debug: true للتحقق من عمل الإعلانات فوراً
-        const AdController = window.Adsgram.init({ 
-            blockId: "bot-41397",
-            debug: true 
-        });
+        let completedRewards = 0;
 
-        // دالة عرض إعلان المكافأة
+        // دالة تشغيل إعلان Mini App الفيديو
         function showRewardAd() {
-            statusBox.innerText = "جاري تحميل الإعلان...";
-            
+            const statusDiv = document.getElementById('status-msg');
+            statusDiv.innerText = "جاري تحميل الإعلان...";
+            statusDiv.style.color = "#3b82f6";
+
             AdController.show().then((result) => {
-                statusBox.innerText = "✅ تم مشاهدة الإعلان بنجاح! احتسبت المكافأة.";
-                statusBox.style.color = "#4ade80";
-            }).catch((error) => {
-                statusBox.innerText = "⚠️ لم يتم إكمال الإعلان أو لا يوجد إعلان متاح حالياً.";
-                statusBox.style.color = "#f87171";
-                console.error(error);
+                // عند مشاهدة الإعلان بنجاح
+                completedRewards++;
+                document.getElementById('reward-count').innerText = completedRewards;
+                statusDiv.innerText = "✅ أحسنت! تم إضافة المكافأة بنجاح.";
+                statusDiv.style.color = "#10b981";
+                tg.HapticFeedback.notificationOccurred('success');
+            }).catch((result) => {
+                // في حال وجود خطأ أو عدم اكتمال المراجعة في Adsgram
+                statusDiv.innerText = "⚠️ الإعلان غير متوفر حالياً أو قيد المراجعة.";
+                statusDiv.style.color = "#ef4444";
+                tg.HapticFeedback.notificationOccurred('error');
             });
         }
 
-        // دالة عرض إعلان عام
-        function showGeneralAd() {
-            showRewardAd(); // تستخدم نفس المتحكم للحصول على أعلى عائد
+        // دالة تشغيل إعلان الـ Bot المباشر
+        function showBotAd() {
+            const statusDiv = document.getElementById('status-msg');
+            statusDiv.innerText = "جاري توجيهك للإعلان المباشر...";
+            
+            // رابط الإعلان المباشر الخاص بالـ Bot Block
+            const directAdUrl = "https://sad.adsgram.ai/click?blockId=bot-41397";
+            
+            // فتح الرابط داخل التليجرام
+            tg.openLink(directAdUrl);
+            
+            setTimeout(() => {
+                completedRewards++;
+                document.getElementById('reward-count').innerText = completedRewards;
+                statusDiv.innerText = "✅ شكرًا لدعمك!";
+                statusDiv.style.color = "#10b981";
+            }, 2000);
         }
     </script>
 </body>
