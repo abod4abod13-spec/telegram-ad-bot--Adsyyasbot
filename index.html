@@ -4,25 +4,61 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adsgram Ad</title>
+    <!-- مكتبة التليجرام الأساسية (ضرورية جداً) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- مكتبة Adsgram -->
     <script src="https://sad.adsgram.ai/js/adsgram.min.js"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .status {
+            padding: 15px;
+            font-size: 18px;
+        }
+    </style>
 </head>
-<body style="background-color: #0f172a; color: white; text-align: center; padding-top: 50px;">
-    <h2>جاري تحميل الإعلان...</h2>
+<body>
+    <div class="status" id="status-text">جاري تحميل الإعلان...</div>
 
     <script>
-        const AdController = window.Adsgram.init({ blockId: "bot-41397" });
+        // تهيئة واجهة التليجرام
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+        }
 
-        AdController.show().then((result) => {
-            alert("تم مشاهدة الإعلان بنجاح!");
-            if (window.Telegram && window.Telegram.WebApp) {
-                window.Telegram.WebApp.close();
-            }
-        }).catch((result) => {
-            alert("لم يتم إكمال مشاهدة الإعلان.");
-            if (window.Telegram && window.Telegram.WebApp) {
-                window.Telegram.WebApp.close();
-            }
-        });
+        const statusElement = document.getElementById('status-text');
+
+        try {
+            // استدعاء الإعلان باستخدام كودك
+            const AdController = window.Adsgram.init({ blockId: "bot-41397" });
+
+            AdController.show().then((result) => {
+                statusElement.innerText = "تمت مشاهدة الإعلان بنجاح! شكرًا لك.";
+                setTimeout(() => {
+                    if (window.Telegram && window.Telegram.WebApp) {
+                        window.Telegram.WebApp.close();
+                    }
+                }, 1500);
+            }).catch((error) => {
+                // إظهار سبب عدم عرض الإعلان
+                statusElement.innerText = "لا يوجد إعلان متاح حالياً أو تم إغلاقه.";
+                console.error("Adsgram Error:", error);
+            });
+        } catch (e) {
+            statusElement.innerText = "حدث خطأ في تحميل السكربت.";
+            console.error(e);
+        }
     </script>
 </body>
 </html>
