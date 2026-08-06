@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Adsyyas Ultimate Secure Gaming Hub</title>
+    <title>Adsyyas Gaming Hub</title>
     
     <!-- Telegram WebApp SDK الرسمي -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     
     <!-- Adsgram SDK الرسمي الحديث -->
     <script src="https://sad.adsgram.ai/js/sad-index.js"></script>
-    
-    <!-- Cloudflare Turnstile CAPTCHA SDK الرسمية -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -31,35 +28,6 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); color: var(--text); padding: 12px; min-height: 100vh; display: flex; flex-direction: column; gap: 12px; }
-
-        /* Gate Modal Security Overlay */
-        #securityOverlay {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(11, 15, 25, 0.98);
-            backdrop-filter: blur(10px);
-            z-index: 99999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .gate-card {
-            background: var(--card);
-            border: 1px solid #1e293b;
-            padding: 24px;
-            border-radius: 20px;
-            width: 100%;
-            max-width: 360px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-        }
 
         /* Header Profile */
         .header { background: var(--card); padding: 12px 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #1e293b; }
@@ -103,31 +71,12 @@
         /* Status & Logs Box */
         .status-box { background: #0b0f19; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; font-size: 11px; color: #94a3b8; margin-top: 8px; }
         .status-box.active { border-color: var(--green); color: var(--green); }
-        .status-box.warning { border-color: var(--gold); color: var(--gold); }
 
         /* Toast Notifications */
         #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; display: none; z-index: 100000; border: 1px solid var(--accent); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
     </style>
 </head>
 <body>
-
-    <!-- CLOUDFLARE FAST SECURITY GATE OVERLAY -->
-    <div id="securityOverlay">
-        <div class="gate-card">
-            <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: var(--accent);"></i>
-            <h3>فحص الحماية الفوري</h3>
-            <p style="font-size: 12px; color: #94a3b8;">جاري التحقق التلقائي للتأكد من أنك إنسان وليست برنامجاً ضاراً...</p>
-            
-            <!-- Turnstile Widget (Direct Real Fast Mode) -->
-            <div class="cf-turnstile" 
-                 data-sitekey="1x00000000000000000000AA" 
-                 data-callback="onTurnstileSuccess"
-                 data-error-callback="onTurnstileError"
-                 data-expired-callback="onTurnstileExpired"></div>
-            
-            <span id="gateStatus" style="font-size: 11px; color: var(--gold);">⚡ جاري الفحص عبر Cloudflare...</span>
-        </div>
-    </div>
 
     <!-- Header -->
     <div class="header">
@@ -148,7 +97,7 @@
         <button class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
         <button class="nav-btn" onclick="showTab('multiTab', this)"><i class="fa-solid fa-users"></i> أونلاين</button>
         <button class="nav-btn" onclick="showTab('adsTab', this)"><i class="fa-solid fa-gift"></i> مكافآت</button>
-        <button class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-shield-halved"></i> الأمان والسجلات</button>
+        <button class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-clock-rotate-left"></i> السجل</button>
     </div>
 
     <!-- TAB 1: ALL GAMES -->
@@ -204,33 +153,26 @@
         </div>
     </div>
 
-    <!-- TAB 3: ADS & REWARDS (ADSGRAM REAL INTEGRATION) -->
+    <!-- TAB 3: ADS & REWARDS -->
     <div id="adsTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-video" style="color: var(--gold);"></i> مركز الإعلانات والمكافآت الحقيقية</div>
-            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">شاهد إعلانات رسمية للحصول على الكوينز. يتم الفحص والتثبت تلقائياً من الشبكة:</p>
+            <div class="card-title"><i class="fa-solid fa-video" style="color: var(--gold);"></i> مركز الإعلانات والمكافآت</div>
+            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">شاهد إعلانات قصيرة اختيارية للحصول على مكافآت داخل التطبيق:</p>
             
             <button class="btn btn-gold" id="adBtn" onclick="triggerRealAd()">
-                <i class="fa-solid fa-play"></i> مشاهدة إعلان موثق (+50 كوينز)
+                <i class="fa-solid fa-play"></i> مشاهدة إعلان اختياري (+50 كوينز)
             </button>
 
-            <div class="status-box" id="adSystemStatus">
-                <i class="fa-solid fa-magnifying-glass"></i> حالة وحدة الإعلانات: <b id="adStatusText">جاري التحقق من الشبكة...</b>
+            <div class="status-box active" id="adSystemStatus">
+                <i class="fa-solid fa-circle-check"></i> وحدة الإعلانات جاهزة للاستخدام
             </div>
         </div>
     </div>
 
-    <!-- TAB 4: SECURITY & LOGS -->
+    <!-- TAB 4: HISTORY LOGS -->
     <div id="historyTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-shield-halved" style="color: var(--green);"></i> حالة الحماية المباشرة</div>
-            <div class="status-box active" style="margin-top:0;">
-                <i class="fa-solid fa-circle-check"></i> تم التثبت بواسطة Cloudflare Turnstile: (حساب موثق وبشري)
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--gold);"></i> سجل العمليات والتدقيق الأمنية</div>
+            <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--gold);"></i> سجل العمليات</div>
             <div id="logsList" style="display:flex; flex-direction:column; gap:8px; font-size:11px; max-height: 200px; overflow-y: auto;">
                 <p style="color:#64748b;">لا توجد سجلات سابقة.</p>
             </div>
@@ -240,23 +182,7 @@
     <div id="toast">إشعار</div>
 
     <script>
-        /* IMMEDIATE BOT EXPULSION CHECK (بسرعة البرق) */
-        if (localStorage.getItem('is_banned_bot') === 'true') {
-            kickOutNow();
-        }
-
-        function kickOutNow() {
-            document.body.innerHTML = "<div style='color:red; text-align:center; padding:50px; font-size:20px; font-weight:bold;'>⚠️ تم رفض دخولك! أنظمة الحماية اكتشفت نشاطاً غير بشري.</div>";
-            setTimeout(() => {
-                if (window.Telegram && window.Telegram.WebApp) {
-                    window.Telegram.WebApp.close();
-                } else {
-                    window.location.href = "about:blank";
-                }
-            }, 300);
-        }
-
-        /* SECURE APP CORE STATE */
+        /* APP INITIALIZATION */
         const tg = window.Telegram ? window.Telegram.WebApp : null;
         let user = { first_name: "مستخدم", username: "user" };
         let coins = parseInt(localStorage.getItem('app_coins')) || 100;
@@ -264,9 +190,10 @@
         let currentDiff = 'medium';
         let matchLogs = JSON.parse(localStorage.getItem('app_logs')) || [];
 
-        // Telegram Initialization
+        // Telegram WebApp Setup
         if (tg) {
             tg.expand();
+            tg.ready();
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
                 user = tg.initDataUnsafe.user;
                 document.getElementById('uName').innerText = user.first_name;
@@ -277,39 +204,8 @@
 
         document.getElementById('coinsVal').innerText = coins;
         renderLogs();
-        checkAdSystemInitialStatus();
 
-        /* CLOUDFLARE SECURITY GATE HANDLERS */
-        function onTurnstileSuccess(token) {
-            document.getElementById('gateStatus').innerHTML = '<i class="fa-solid fa-check"></i> تم التحقق! أهلاً بك...';
-            document.getElementById('gateStatus').style.color = 'var(--green)';
-            
-            addLog("تم اجتياز فحص Cloudflare بنجاح", "الأمان");
-            
-            setTimeout(() => {
-                const overlay = document.getElementById('securityOverlay');
-                overlay.style.opacity = '0';
-                overlay.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => overlay.style.display = 'none', 300);
-                toast(`أهلاً بك يا ${user.first_name} 👋`);
-            }, 600);
-        }
-
-        function onTurnstileError() {
-            handleBotDetection();
-        }
-
-        function onTurnstileExpired() {
-            location.reload();
-        }
-
-        function handleBotDetection() {
-            localStorage.setItem('is_banned_bot', 'true');
-            addLog("محاولة فاشلة لتجاوز كابتشا Cloudflare", "تحذير أمني");
-            kickOutNow();
-        }
-
-        /* CORE UTILITY FUNCTIONS */
+        /* UTILITY FUNCTIONS */
         function toast(msg) {
             const t = document.getElementById('toast');
             t.innerText = msg; t.style.display = 'block';
@@ -325,7 +221,7 @@
         function addLog(res, category) {
             const entry = `[${new Date().toLocaleTimeString()}] [${category}] ${res}`;
             matchLogs.unshift(entry);
-            if (matchLogs.length > 30) matchLogs.pop();
+            if (matchLogs.length > 20) matchLogs.pop();
             localStorage.setItem('app_logs', JSON.stringify(matchLogs));
             renderLogs();
         }
@@ -350,59 +246,38 @@
             toast(`تم تعديل المستوى إلى: ${btn.innerText}`);
         }
 
-        /* ADSGRAM REAL CONTROLLER */
-        function checkAdSystemInitialStatus() {
-            const statusText = document.getElementById('adStatusText');
-            const statusBox = document.getElementById('adSystemStatus');
-
-            setTimeout(() => {
-                if (typeof window.Adsgram !== 'undefined') {
-                    statusText.innerText = "الوحدة شغالة وجاهزة لعرض الإعلانات ✔️";
-                    statusBox.className = "status-box active";
-                } else {
-                    statusText.innerText = "قيد التحقق من بيئة تليجرام...";
-                    statusBox.className = "status-box warning";
-                }
-            }, 1000);
-        }
-
+        /* ADSGRAM INTEGRATION */
         function triggerRealAd() {
             const btn = document.getElementById('adBtn');
 
-            if (isAdProcessing) {
-                toast("⏳ جاري معالجة الطلب، انتظر لحظة...");
-                return;
-            }
+            if (isAdProcessing) return;
 
             const AdsgramSDK = window.Adsgram;
 
             if (!AdsgramSDK) {
-                toast("⚠️ يرجى فتح التطبيق من داخل تليجرام لمشاهدة الإعلانات.");
-                addLog("محاولة تشغيل إعلان خارج بيئة Adsgram", "الإعلانات");
+                toast("⚠️ يرجى فتح التطبيق من داخل تطبيق تليجرام لمشاهدة الإعلانات.");
                 return;
             }
 
             isAdProcessing = true;
             btn.disabled = true;
-            btn.style.opacity = "0.5";
             toast("جاري تحميل الإعلان...");
 
             try {
+                // إعداد وحدة Adsgram بـ Block ID الخاص بك
                 const AdController = AdsgramSDK.init({ blockId: "41488", debug: false });
 
                 AdController.show().then((result) => {
                     updateCoins(50);
                     toast("🎉 تم مشاهدة الإعلان بنجاح! (+50 كوينز)");
-                    addLog("مشاهدة إعلان موثق بنجاح (+50 كوينز)", "Adsgram");
+                    addLog("مشاهدة إعلان مكافأة (+50 كوينز)", "Adsgram");
                     releaseAdLock();
                 }).catch((error) => {
-                    let msg = "لم يتم إكمال الإعلان.";
-                    toast(msg);
-                    addLog(`نتيجة الإعلان: ${JSON.stringify(error)}`, "الإعلانات");
+                    toast("لم يتم إكمال مشاهدة الإعلان.");
                     releaseAdLock();
                 });
             } catch (e) {
-                toast("حدث خطأ أثناء الاتصال بالخادم.");
+                toast("خطأ أثناء الاتصال بالإعلان.");
                 releaseAdLock();
             }
         }
@@ -412,8 +287,7 @@
                 isAdProcessing = false;
                 const btn = document.getElementById('adBtn');
                 btn.disabled = false;
-                btn.style.opacity = "1";
-            }, 1500);
+            }, 1000);
         }
 
         /* MULTIPLAYER ROOM CREATOR */
@@ -427,16 +301,16 @@
             document.getElementById('roomDetails').style.display = 'block';
             
             toast("تم إنشاء رابط التحدي بنجاح!");
-            addLog(`إنشاء غرفة تحدي رقم #${roomId}`, "أونلاين");
+            addLog(`إنشاء غرفة تحدي #${roomId}`, "أونلاين");
 
-            setTimeout(() => btn.disabled = false, 3000);
+            setTimeout(() => btn.disabled = false, 2000);
         }
 
         function copyLink() {
             const input = document.getElementById('roomLink');
             input.select();
             document.execCommand('copy');
-            toast("تم نسخ الرابط الحقيقي!");
+            toast("تم نسخ الرابط!");
         }
 
         /* GAMES ENGINE */
