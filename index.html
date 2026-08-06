@@ -232,21 +232,21 @@
         function triggerRealAd() {
             toast("جاري تحميل الإعلان الموثق...");
             
-            // تهيئة Adsgram Controller برقم المنصة الخاصة بك
+            // تهيئة Adsgram Controller برقم الكتلة الإعلانية الجديد الخاص بك
             if (window.Adsgram) {
-                const AdController = window.Adsgram.init({ blockId: "38736", debug: false });
+                const AdController = window.Adsgram.init({ blockId: "41488", debug: false });
                 
                 AdController.show().then((result) => {
-                    // الشاهد دخل الإعلان وشاهده كاملاً بنجاح
+                    // المستخدم شاهد الإعلان كاملاً بنجاح
                     updateCoins(50);
                     toast("🎉 تم التثبت من مشاهدة الإعلان كاملًا! تمت إضافة +50 كوينز.");
                     addLog("مشاهدة إعلان مكافأة (+50 كوينز)", "Adsgram");
                 }).catch((error) => {
-                    // لم يشاهد الإعلان كاملاً أو تم إغلاقه
+                    // لم يشاهد الإعلان كاملاً أو حدث خطأ/تم إغلاقه
                     toast("⚠️ لم تكمل مشاهدة الإعلان، لم يتم إضافة الكوينز.");
                 });
             } else {
-                // تجربة بديلة في حالة الفحص المباشر خارج التليجرام
+                // تجربة بديلة عند الفحص التجريبي خارج التيليجرام
                 setTimeout(() => {
                     updateCoins(50);
                     toast("🎉 تم إضافة +50 كوينز بنجاح!");
