@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Adsyyas Gaming Hub</title>
     
-    <!-- Telegram WebApp SDK الرسمي -->
+    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     
-    <!-- Adsgram SDK الرسمي الحديث -->
+    <!-- Adsgram SDK -->
     <script src="https://sad.adsgram.ai/js/sad-index.js"></script>
     
     <!-- Font Awesome Icons -->
@@ -29,63 +29,53 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); color: var(--text); padding: 12px; min-height: 100vh; display: flex; flex-direction: column; gap: 12px; }
 
-        /* Header Profile */
         .header { background: var(--card); padding: 12px 16px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #1e293b; }
         .profile { display: flex; align-items: center; gap: 10px; }
         .avatar { width: 40px; height: 40px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #fff; }
         .coins-badge { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 6px; }
 
-        /* Navigation Bar */
         .nav-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card); padding: 6px; border-radius: 14px; }
         .nav-btn { padding: 10px 4px; border: none; background: transparent; color: #64748b; border-radius: 10px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .nav-btn.active { background: var(--accent); color: #fff; }
 
-        /* Sections */
         .section { display: none; flex-direction: column; gap: 12px; }
         .section.active { display: flex; }
         .card { background: var(--card); padding: 16px; border-radius: 16px; border: 1px solid #1e293b; }
         .card-title { font-size: 15px; font-weight: bold; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
-        /* Game Grid */
         .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .game-card { background: #0b0f19; padding: 16px 14px; border-radius: 12px; border: 1px solid #1e293b; text-align: center; cursor: pointer; transition: 0.2s; }
         .game-card:active { transform: scale(0.98); }
         .game-card i { font-size: 28px; margin-bottom: 8px; display: block; }
 
-        /* XO Board */
         .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 240px; margin: 12px auto; }
         .cell { width: 72px; height: 72px; background: #0b0f19; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; border: 2px solid #1e293b; cursor: pointer; color: var(--accent); }
 
-        /* Difficulty Selector */
         .diff-selector { display: flex; gap: 6px; margin-bottom: 10px; }
         .diff-btn { flex: 1; padding: 6px; border: 1px solid #1e293b; background: #0b0f19; color: #94a3b8; border-radius: 8px; font-size: 11px; cursor: pointer; }
         .diff-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
-        /* Buttons & States */
         .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: opacity 0.2s; }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .btn-gold { background: var(--gold); color: #000; }
         .btn-green { background: var(--green); color: #fff; }
         .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
 
-        /* Status & Logs Box */
         .status-box { background: #0b0f19; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; font-size: 11px; color: #94a3b8; margin-top: 8px; }
         .status-box.active { border-color: var(--green); color: var(--green); }
         .status-box.warning { border-color: var(--gold); color: var(--gold); }
 
-        /* Toast Notifications */
         #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; display: none; z-index: 100000; border: 1px solid var(--accent); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
     <div class="header">
         <div class="profile">
-            <div class="avatar" id="uAvatar">U</div>
+            <div class="avatar" id="uAvatar">A</div>
             <div>
-                <h4 id="uName" style="font-size: 14px;">المستخدم</h4>
-                <span id="uHandle" style="font-size: 10px; color: #64748b;">@user</span>
+                <h4 id="uName" style="font-size: 14px;">عبدالله</h4>
+                <span id="uHandle" style="font-size: 10px; color: #64748b;">@rasf10</span>
             </div>
         </div>
         <div class="coins-badge">
@@ -93,22 +83,20 @@
         </div>
     </div>
 
-    <!-- Navigation -->
     <div class="nav-bar">
-        <button class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
-        <button class="nav-btn" onclick="showTab('multiTab', this)"><i class="fa-solid fa-users"></i> التحديات</button>
-        <button class="nav-btn" onclick="showTab('adsTab', this)"><i class="fa-solid fa-gift"></i> المكافآت</button>
-        <button class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-shield-halved"></i> السجلات</button>
+        <button type="button" class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
+        <button type="button" class="nav-btn" onclick="showTab('multiTab', this)"><i class="fa-solid fa-users"></i> التحديات</button>
+        <button type="button" class="nav-btn" onclick="showTab('adsTab', this)"><i class="fa-solid fa-gift"></i> المكافآت</button>
+        <button type="button" class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-shield-halved"></i> السجلات</button>
     </div>
 
-    <!-- TAB 1: ALL GAMES -->
     <div id="gamesTab" class="section active">
         <div class="card">
             <div class="card-title">مستوى صعوبة الذكاء الاصطناعي 🧠</div>
             <div class="diff-selector">
-                <button class="diff-btn" onclick="setDiff('easy', this)">سهل</button>
-                <button class="diff-btn active" onclick="setDiff('medium', this)">متوسط</button>
-                <button class="diff-btn" onclick="setDiff('hard', this)">صعب</button>
+                <button type="button" class="diff-btn" onclick="setDiff('easy', this)">سهل</button>
+                <button type="button" class="diff-btn active" onclick="setDiff('medium', this)">متوسط</button>
+                <button type="button" class="diff-btn" onclick="setDiff('hard', this)">صعب</button>
             </div>
         </div>
 
@@ -131,36 +119,33 @@
             </div>
         </div>
 
-        <!-- Dynamic Game Arena -->
         <div class="card" id="gameArena" style="display:none;">
-            <div class="card-title"><span id="gameTitle">اللعبة</span> <button onclick="closeArena()" style="background:none; border:none; color:var(--red); font-size:16px; cursor:pointer;">✕</button></div>
+            <div class="card-title"><span id="gameTitle">اللعبة</span> <button type="button" onclick="closeArena()" style="background:none; border:none; color:var(--red); font-size:16px; cursor:pointer;">✕</button></div>
             <div id="arenaContent"></div>
         </div>
     </div>
 
-    <!-- TAB 2: MULTIPLAYER ONLINE -->
     <div id="multiTab" class="section">
         <div class="card">
             <div class="card-title"><i class="fa-solid fa-globe" style="color: var(--accent);"></i> غرف التحدي المباشرة</div>
             <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">أنشئ غرفة تحدي وشارك الرابط المباشر مع أصدقائك عبر تليجرام:</p>
             
-            <button class="btn btn-green" id="createRoomBtn" onclick="createRoom()"><i class="fa-solid fa-link"></i> إنشاء غرفة ودعوة صديق</button>
+            <button type="button" class="btn btn-green" id="createRoomBtn" onclick="createRoom()"><i class="fa-solid fa-link"></i> إنشاء غرفة ودعوة صديق</button>
             
             <div id="roomDetails" style="display:none; margin-top: 12px; padding: 10px; background: #0b0f19; border-radius: 10px;">
                 <p style="font-size: 11px; color: var(--gold);">رابط الغرفة جاهز للمشاركة:</p>
                 <input type="text" id="roomLink" readonly style="width:100%; padding:8px; margin: 6px 0; background:#151d30; border:1px solid #1e293b; color:#fff; border-radius:8px; font-size:11px;">
-                <button class="btn btn-outline" onclick="copyLink()">نسخ الرابط <i class="fa-solid fa-copy"></i></button>
+                <button type="button" class="btn btn-outline" onclick="copyLink()">نسخ الرابط <i class="fa-solid fa-copy"></i></button>
             </div>
         </div>
     </div>
 
-    <!-- TAB 3: ADS & REWARDS -->
     <div id="adsTab" class="section">
         <div class="card">
             <div class="card-title"><i class="fa-solid fa-video" style="color: var(--gold);"></i> مركز الإعلانات والمكافآت</div>
             <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">شاهد إعلانات قصيرة للحصول على نقاط إضافية داخل اللعبة:</p>
             
-            <button class="btn btn-gold" id="adBtn" onclick="triggerRealAd()">
+            <button type="button" class="btn btn-gold" id="adBtn" onclick="triggerRealAd()">
                 <i class="fa-solid fa-play"></i> مشاهدة إعلان (+50 نقطة)
             </button>
 
@@ -170,7 +155,6 @@
         </div>
     </div>
 
-    <!-- TAB 4: HISTORY -->
     <div id="historyTab" class="section">
         <div class="card">
             <div class="card-title"><i class="fa-solid fa-shield-halved" style="color: var(--green);"></i> حالة النظام</div>
@@ -190,23 +174,25 @@
     <div id="toast">إشعار</div>
 
     <script>
-        /* APP CORE STATE */
         const tg = window.Telegram ? window.Telegram.WebApp : null;
-        let user = { first_name: "مستخدم", username: "user" };
+        let user = { first_name: "عبدالله", username: "rasf10" };
         let coins = parseInt(localStorage.getItem('app_coins')) || 100;
         let isAdProcessing = false;
         let currentDiff = 'medium';
         let matchLogs = JSON.parse(localStorage.getItem('app_logs')) || [];
 
-        // Telegram Initialization
         if (tg) {
-            tg.ready();
-            tg.expand();
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                user = tg.initDataUnsafe.user;
-                document.getElementById('uName').innerText = user.first_name;
-                document.getElementById('uHandle').innerText = user.username ? `@${user.username}` : "@no_handle";
-                document.getElementById('uAvatar').innerText = user.first_name.charAt(0);
+            try {
+                tg.ready();
+                tg.expand();
+                if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                    user = tg.initDataUnsafe.user;
+                    document.getElementById('uName').innerText = user.first_name || "عبدالله";
+                    document.getElementById('uHandle').innerText = user.username ? `@${user.username}` : "@rasf10";
+                    document.getElementById('uAvatar').innerText = (user.first_name || "A").charAt(0).toUpperCase();
+                }
+            } catch (e) {
+                console.log("Telegram init error");
             }
         }
 
@@ -214,11 +200,12 @@
         renderLogs();
         checkAdSystemInitialStatus();
 
-        /* UTILITY FUNCTIONS */
         function toast(msg) {
             const t = document.getElementById('toast');
-            t.innerText = msg; t.style.display = 'block';
-            setTimeout(() => t.style.display = 'none', 3000);
+            if (!t) return;
+            t.innerText = msg; 
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3000);
         }
 
         function updateCoins(val) {
@@ -237,36 +224,36 @@
 
         function renderLogs() {
             const list = document.getElementById('logsList');
-            if (matchLogs.length === 0) return;
+            if (!list || matchLogs.length === 0) return;
             list.innerHTML = matchLogs.map(l => `<div style="padding:6px; background:#0b0f19; border-radius:6px; border:1px solid #1e293b;">${l}</div>`).join('');
         }
 
         function showTab(id, btn) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            btn.classList.add('active');
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
         }
 
         function setDiff(diff, btn) {
             currentDiff = diff;
             document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
             toast(`تم تعديل الصعوبة إلى: ${btn.innerText}`);
         }
 
-        /* ADSGRAM INTEGRATION */
         function checkAdSystemInitialStatus() {
             const statusText = document.getElementById('adStatusText');
             const statusBox = document.getElementById('adSystemStatus');
 
             setTimeout(() => {
                 if (typeof window.Adsgram !== 'undefined') {
-                    statusText.innerText = "النظام جاهز ومتاح ✔️";
-                    statusBox.className = "status-box active";
+                    if (statusText) statusText.innerText = "النظام جاهز ومتاح ✔️";
+                    if (statusBox) statusBox.className = "status-box active";
                 } else {
-                    statusText.innerText = "جاهز لعرض الإعلانات داخل تليجرام";
-                    statusBox.className = "status-box warning";
+                    if (statusText) statusText.innerText = "جاهز لعرض الإعلانات داخل تليجرام";
+                    if (statusBox) statusBox.className = "status-box warning";
                 }
             }, 800);
         }
@@ -288,7 +275,7 @@
             }
 
             isAdProcessing = true;
-            btn.disabled = true;
+            if (btn) btn.disabled = true;
             toast("جاري تحميل الإعلان...");
 
             try {
@@ -301,7 +288,7 @@
                     releaseAdLock();
                 }).catch((error) => {
                     toast("لم يتم إكمال الإعلان أو لا توجد إعلانات متوفرة الآن.");
-                    addLog(`توقف الإعلان: ${JSON.stringify(error)}`, "الإعلانات");
+                    addLog(`توقف الإعلان: ${error ? error.toString() : "غير معروف"}`, "الإعلانات");
                     releaseAdLock();
                 });
             } catch (e) {
@@ -314,38 +301,47 @@
             setTimeout(() => {
                 isAdProcessing = false;
                 const btn = document.getElementById('adBtn');
-                btn.disabled = false;
+                if (btn) btn.disabled = false;
             }, 1000);
         }
 
-        /* MULTIPLAYER ROOM CREATOR */
         function createRoom() {
             const btn = document.getElementById('createRoomBtn');
-            btn.disabled = true;
+            if (btn) btn.disabled = true;
             
             const roomId = Math.floor(100000 + Math.random() * 900000);
             const link = `https://t.me/Adsyyasbot/earn?startapp=room_${roomId}`;
-            document.getElementById('roomLink').value = link;
-            document.getElementById('roomDetails').style.display = 'block';
+            const roomInput = document.getElementById('roomLink');
+            if (roomInput) roomInput.value = link;
+            
+            const roomDetails = document.getElementById('roomDetails');
+            if (roomDetails) roomDetails.style.display = 'block';
             
             toast("تم إنشاء رابط التحدي بنجاح!");
             addLog(`إنشاء غرفة تحدي #${roomId}`, "أونلاين");
 
-            setTimeout(() => btn.disabled = false, 2000);
+            setTimeout(() => { if (btn) btn.disabled = false; }, 2000);
         }
 
         function copyLink() {
             const input = document.getElementById('roomLink');
-            input.select();
-            document.execCommand('copy');
-            toast("تم نسخ الرابط!");
+            if (input && navigator.clipboard) {
+                navigator.clipboard.writeText(input.value).then(() => {
+                    toast("تم نسخ الرابط!");
+                }).catch(() => {
+                    input.select();
+                    document.execCommand('copy');
+                    toast("تم النسخ!");
+                });
+            }
         }
 
-        /* GAMES ENGINE */
         function openGame(type) {
             const arena = document.getElementById('gameArena');
             const title = document.getElementById('gameTitle');
             const content = document.getElementById('arenaContent');
+            if (!arena || !title || !content) return;
+
             arena.style.display = 'block';
 
             if(type === 'xo') {
@@ -354,16 +350,16 @@
                     <div class="board" id="xoBoard">
                         ${[0,1,2,3,4,5,6,7,8].map(i => `<div class="cell" onclick="xoMove(${i})"></div>`).join('')}
                     </div>
-                    <button class="btn" onclick="openGame('xo')">إعادة اللعب</button>
+                    <button type="button" class="btn" onclick="openGame('xo')">إعادة اللعب</button>
                 `;
                 resetXOData();
             } else if(type === 'rps') {
                 title.innerText = "حجرة ورقة مقص";
                 content.innerHTML = `
                     <div style="display:flex; justify-content:space-around; margin:15px 0;">
-                        <button class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✊')">✊</button>
-                        <button class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✋')">✋</button>
-                        <button class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✌️')">✌️</button>
+                        <button type="button" class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✊')">✊</button>
+                        <button type="button" class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✋')">✋</button>
+                        <button type="button" class="btn" style="width:55px; height:55px; border-radius:50%; font-size:22px;" onclick="playRPS('✌️')">✌️</button>
                     </div>
                     <p id="rpsRes" style="text-align:center; font-weight:bold; color:var(--accent);"></p>
                 `;
@@ -371,7 +367,7 @@
                 title.innerText = "تخمين الرقم (1-10)";
                 content.innerHTML = `
                     <input type="number" id="numInput" min="1" max="10" placeholder="أدخل رقماً..." style="width:100%; padding:10px; margin:10px 0; background:#0b0f19; border:1px solid #1e293b; color:#fff; border-radius:8px;">
-                    <button class="btn btn-green" onclick="guessNumber()">تأكيد التخمين</button>
+                    <button type="button" class="btn btn-green" onclick="guessNumber()">تأكيد التخمين</button>
                 `;
             } else if(type === 'memory') {
                 title.innerText = "اختبار الذاكرة السريعة";
@@ -381,7 +377,7 @@
                     <p style="text-align:center; font-size:20px; color:var(--gold); margin:10px 0;" id="codeDisp">احفظ الرقم: ${randCode}</p>
                     <div id="memArea" style="display:none;">
                         <input type="number" id="memInput" placeholder="اكتب الرقم..." style="width:100%; padding:10px; margin-bottom:10px; background:#0b0f19; border:1px solid #1e293b; color:#fff; border-radius:8px;">
-                        <button class="btn btn-green" onclick="checkMemory()">تحقق</button>
+                        <button type="button" class="btn btn-green" onclick="checkMemory()">تحقق</button>
                     </div>
                 `;
                 setTimeout(() => {
@@ -395,32 +391,48 @@
             }
         }
 
-        function closeArena() { document.getElementById('gameArena').style.display = 'none'; }
+        function closeArena() { 
+            const arena = document.getElementById('gameArena');
+            if (arena) arena.style.display = 'none'; 
+        }
 
-        /* XO LOGIC */
         let xoState = ["","","","","","","","",""];
         let xoActive = true;
         function resetXOData() { xoState = ["","","","","","","","",""]; xoActive = true; }
 
         function xoMove(idx) {
             if(xoState[idx] !== "" || !xoActive) return;
+            
             xoState[idx] = "X";
-            document.getElementsByClassName('cell')[idx].innerText = "X";
+            const cells = document.getElementsByClassName('cell');
+            if (cells[idx]) cells[idx].innerText = "X";
             
             if(checkWin(xoState, "X")) {
                 toast("🎉 فزت بالمباراة! (+20 نقطة)");
-                updateCoins(20); addLog("فوز بمباراة XO", "الألعاب"); xoActive = false; return;
+                updateCoins(20); 
+                addLog("فوز بمباراة XO", "الألعاب"); 
+                xoActive = false; 
+                return;
             }
-            if(!xoState.includes("")) { toast("تعادل!"); addLog("تعادل في XO", "الألعاب"); return; }
+
+            if(!xoState.includes("")) { 
+                toast("تعادل!"); 
+                addLog("تعادل في XO", "الألعاب"); 
+                xoActive = false;
+                return; 
+            }
 
             let empty = xoState.map((v, i) => v === "" ? i : null).filter(v => v !== null);
-            let aiChoice = empty[Math.floor(Math.random() * empty.length)];
-
-            xoState[aiChoice] = "O";
-            document.getElementsByClassName('cell')[aiChoice].innerText = "O";
-            if(checkWin(xoState, "O")) {
-                toast("❌ تغلب عليك الذكاء الاصطناعي!");
-                addLog("خسارة في XO", "الألعاب"); xoActive = false;
+            if (empty.length > 0) {
+                let aiChoice = empty[Math.floor(Math.random() * empty.length)];
+                xoState[aiChoice] = "O";
+                if (cells[aiChoice]) cells[aiChoice].innerText = "O";
+                
+                if(checkWin(xoState, "O")) {
+                    toast("❌ تغلب عليك الذكاء الاصطناعي!");
+                    addLog("خسارة في XO", "الألعاب"); 
+                    xoActive = false;
+                }
             }
         }
 
@@ -433,15 +445,21 @@
             const picks = ['✊', '✋', '✌️'];
             const aiPick = picks[Math.floor(Math.random()*3)];
             let res = "";
-            if(userPick === aiPick) res = "تعادل!";
-            else if((userPick==='✊'&&aiPick==='✌️')||(userPick==='✋'&&aiPick==='✊')||(userPick==='✌️'&&aiPick==='✋')) {
+            if(userPick === aiPick) {
+                res = "تعادل!";
+            } else if((userPick==='✊'&&aiPick==='✌️')||(userPick==='✋'&&aiPick==='✊')||(userPick==='✌️'&&aiPick==='✋')) {
                 res = "🎉 فوز! (+15 نقطة)"; updateCoins(15); addLog("فوز في حجرة ورقة مقص", "الألعاب");
-            } else { res = "❌ هزيمة!"; addLog("خسارة في حجرة ورقة مقص", "الألعاب"); }
-            document.getElementById('rpsRes').innerText = `أنت: ${userPick} | الخصم: ${aiPick} -> ${res}`;
+            } else { 
+                res = "❌ هزيمة!"; addLog("خسارة في حجرة ورقة مقص", "الألعاب"); 
+            }
+            const resElem = document.getElementById('rpsRes');
+            if (resElem) resElem.innerText = `أنت: ${userPick} | الخصم: ${aiPick} -> ${res}`;
         }
 
         function guessNumber() {
-            const val = parseInt(document.getElementById('numInput').value);
+            const input = document.getElementById('numInput');
+            if (!input) return;
+            const val = parseInt(input.value);
             if(!val) return;
             const secret = Math.floor(1 + Math.random()*10);
             if(val === secret) {
@@ -452,10 +470,14 @@
         }
 
         function checkMemory() {
-            const val = parseInt(document.getElementById('memInput').value);
+            const input = document.getElementById('memInput');
+            if (!input) return;
+            const val = parseInt(input.value);
             if(val === window.memCode) {
                 toast("🧠 إجابة صحيحة! (+40 نقطة)"); updateCoins(40); addLog("نجاح اختبار الذاكرة", "الألعاب");
-            } else { toast("❌ الرقم غير صحيح!"); }
+            } else { 
+                toast("❌ الرقم غير صحيح!"); 
+            }
         }
     </script>
 </body>
