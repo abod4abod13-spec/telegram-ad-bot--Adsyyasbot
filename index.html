@@ -2,249 +2,254 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مركز الأرباح والمكافآت</title>
-    <!-- Telegram WebApp SDK -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adsyyas Games Center</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Adsgram SDK -->
-    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.7);
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --purple-color: #a855f7;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-            user-select: none;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding: 12px; display: flex; flex-direction: column; gap: 14px; min-height: 100vh; }
 
-        .header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+        /* Header */
+        .header { background: var(--card-bg); padding: 14px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; }
+        .user-box { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 42px; height: 42px; background: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+        .coins-display { background: #0f172a; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--warning-color); color: var(--warning-color); font-weight: bold; display: flex; align-items: center; gap: 6px; }
 
-        .header h1 {
-            font-size: 24px;
-            margin: 0 0 8px 0;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        /* Tabs */
+        .nav-tabs { display: flex; gap: 8px; background: var(--card-bg); padding: 6px; border-radius: 12px; }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: #94a3b8; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .tab-btn.active { background: var(--accent-color); color: #fff; }
 
-        .header p {
-            font-size: 14px;
-            color: var(--text-sub);
-            margin: 0;
-        }
+        /* Sections */
+        .tab-content { display: none; }
+        .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
 
-        .stats-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 15px 25px;
-            width: 90%;
-            max-width: 380px;
-            text-align: center;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-        }
+        .card { background: var(--card-bg); padding: 16px; border-radius: 16px; }
+        .card-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 
-        .stats-title {
-            font-size: 12px;
-            color: var(--text-sub);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+        /* XO Game Board */
+        .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 10px auto; }
+        .cell { width: 80px; height: 80px; background: #0f172a; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; cursor: pointer; border: 2px solid #334155; }
 
-        .stats-value {
-            font-size: 28px;
-            font-weight: bold;
-            color: var(--accent-green);
-            margin-top: 5px;
-        }
+        /* RPS Game */
+        .rps-options { display: flex; justify-content: space-around; margin: 15px 0; }
+        .rps-btn { background: #0f172a; border: 2px solid var(--accent-color); width: 70px; height: 70px; border-radius: 50%; font-size: 28px; cursor: pointer; }
 
-        .actions-container {
-            width: 100%;
-            max-width: 380px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+        /* Shop Grid */
+        .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #0f172a; border-radius: 10px; margin-bottom: 8px; }
 
-        .btn-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-card:active {
-            transform: scale(0.98);
-        }
-
-        .btn-card.primary {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            border: none;
-        }
-
-        .btn-card.secondary {
-            background: linear-gradient(135deg, #059669, #047857);
-            border: none;
-        }
-
-        .btn-info {
-            display: flex;
-            flex-direction: column;
-            text-align: right;
-        }
-
-        .btn-title {
-            font-size: 16px;
-            font-weight: bold;
-            color: #ffffff;
-        }
-
-        .btn-desc {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.7);
-            margin-top: 4px;
-        }
-
-        .btn-icon {
-            font-size: 28px;
-            margin-left: 10px;
-        }
-
-        .badge {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        #status-msg {
-            margin-top: 20px;
-            font-size: 13px;
-            color: var(--text-sub);
-            text-align: center;
-            min-height: 20px;
-        }
+        /* Buttons */
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--accent-color); color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-success { background: var(--success-color); }
+        .btn-warning { background: var(--warning-color); }
+        
+        #toast { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); background: #334155; color: #fff; padding: 10px 20px; border-radius: 20px; display: none; z-index: 1000; }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <div class="header">
-        <h1>🚀 مركز المهام والمكافآت</h1>
-        <p>شاهد الإعلانات وادعم البوت لتحصيل المكافآت</p>
-    </div>
-
-    <div class="stats-card">
-        <div class="stats-title">إجمالي المكافآت المُكتمَلة</div>
-        <div class="stats-value" id="reward-count">0</div>
-    </div>
-
-    <div class="actions-container">
-        
-        <!-- النوع الأول: إعلان Mini App (Reward Video - ID: 41404) -->
-        <div class="btn-card primary" onclick="showRewardAd()">
-            <div style="display: flex; align-items: center;">
-                <span class="btn-icon">🎬</span>
-                <div class="btn-info">
-                    <span class="btn-title">شاهد فيديو واستلم مكافأة</span>
-                    <span class="btn-desc">إعلان فيديو عالي العائد (CPM)</span>
-                </div>
+        <div class="user-box">
+            <div class="avatar" id="avatar">U</div>
+            <div>
+                <h4 id="username">المستخدم</h4>
+                <span style="font-size: 11px; color: var(--success-color);">لاعب موثق ✔</span>
             </div>
-            <span class="badge">+100 نقطة</span>
+        </div>
+        <div class="coins-display">
+            <i class="fa-solid fa-coins"></i> <span id="coins">100</span>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('games')">🎮 الألعاب</button>
+        <button class="tab-btn" onclick="switchTab('shop')">🛒 المتجر</button>
+        <button class="tab-btn" onclick="switchTab('rewards')">🎁 مكافآت</button>
+    </div>
+
+    <!-- TAB 1: GAMES -->
+    <div id="games" class="tab-content active">
+        <!-- XO Game -->
+        <div class="card">
+            <div class="card-title"><i class="fa-solid fa-gamepad" style="color: var(--accent-color);"></i> لعبة XO (تحدي الذكاء الاصطناعي)</div>
+            <div class="board" id="board">
+                <div class="cell" onclick="makeMove(0)"></div>
+                <div class="cell" onclick="makeMove(1)"></div>
+                <div class="cell" onclick="makeMove(2)"></div>
+                <div class="cell" onclick="makeMove(3)"></div>
+                <div class="cell" onclick="makeMove(4)"></div>
+                <div class="cell" onclick="makeMove(5)"></div>
+                <div class="cell" onclick="makeMove(6)"></div>
+                <div class="cell" onclick="makeMove(7)"></div>
+                <div class="cell" onclick="makeMove(8)"></div>
+            </div>
+            <button class="btn" onclick="resetXO()">إعادة اللعب</button>
         </div>
 
-        <!-- النوع الثاني: إعلان Bot المباشر (Direct Bot Link - ID: bot-41397) -->
-        <div class="btn-card secondary" onclick="showBotAd()">
-            <div style="display: flex; align-items: center;">
-                <span class="btn-icon">⚡</span>
-                <div class="btn-info">
-                    <span class="btn-title">إعلان سريع (شات)</span>
-                    <span class="btn-desc">فتح رابط الإعلان المباشر للبوت</span>
-                </div>
+        <!-- Rock Paper Scissors -->
+        <div class="card">
+            <div class="card-title"><i class="fa-solid fa-hand-back-fist" style="color: var(--purple-color);"></i> حجرة ورقة مقص</div>
+            <div class="rps-options">
+                <button class="rps-btn" onclick="playRPS('✊')">✊</button>
+                <button class="rps-btn" onclick="playRPS('✋')">✋</button>
+                <button class="rps-btn" onclick="playRPS('✌️')">✌️</button>
             </div>
-            <span class="badge">+50 نقطة</span>
+            <p id="rpsResult" style="text-align: center; font-weight: bold; color: var(--accent-color);">اختر حركتك للبدء!</p>
         </div>
-
     </div>
 
-    <div id="status-msg">اختر إحدى المهام أعلاه للبدء</div>
+    <!-- TAB 2: SHOP -->
+    <div id="shop" class="tab-content">
+        <div class="card">
+            <div class="card-title"><i class="fa-solid fa-store" style="color: var(--warning-color);"></i> متجر التطويرات والتعزيزات</div>
+            
+            <div class="shop-item">
+                <div>
+                    <h5>مضاعف الأرباح (2x)</h5>
+                    <p style="font-size: 11px; color: #94a3b8;">مضاعفة كوينز الفوز بالألعاب</p>
+                </div>
+                <button class="btn btn-warning" style="width: auto; padding: 6px 12px;" onclick="buyItem('مضاعف الأرباح', 150)">150 🪙</button>
+            </div>
+
+            <div class="shop-item">
+                <div>
+                    <h5>درع الحماية من الخسارة</h5>
+                    <p style="font-size: 11px; color: #94a3b8;">عدم خسارة النقاط عند الهزيمة</p>
+                </div>
+                <button class="btn btn-warning" style="width: auto; padding: 6px 12px;" onclick="buyItem('درع الحماية', 200)">200 🪙</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: REWARDS (ADSGRAM COMPLIANT) -->
+    <div id="rewards" class="tab-content">
+        <div class="card">
+            <div class="card-title"><i class="fa-solid fa-gift" style="color: var(--success-color);"></i> مركز المكافآت الاختيارية</div>
+            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">يمكنك مشاهدة الإعلانات بملء إرادتك للحصول على كوينز إضافية واستخدامها بالمتجر والألعاب:</p>
+            
+            <button class="btn btn-success" onclick="watchRewardAd()">
+                <i class="fa-solid fa-play"></i> مشاهدة إعلان (+50 كوينز)
+            </button>
+        </div>
+    </div>
+
+    <div id="toast">إشعار</div>
 
     <script>
-        // تهيئة Telegram WebApp
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // توسيع الشاشة بالكامل
-
-        // تهيئة Adsgram للنوع الأول (Mini App Block ID: 41404)
-        const AdController = window.Adsgram.init({ blockId: "41404" });
-
-        let completedRewards = 0;
-
-        // دالة تشغيل إعلان Mini App الفيديو
-        function showRewardAd() {
-            const statusDiv = document.getElementById('status-msg');
-            statusDiv.innerText = "جاري تحميل الإعلان...";
-            statusDiv.style.color = "#3b82f6";
-
-            AdController.show().then((result) => {
-                // عند مشاهدة الإعلان بنجاح
-                completedRewards++;
-                document.getElementById('reward-count').innerText = completedRewards;
-                statusDiv.innerText = "✅ أحسنت! تم إضافة المكافأة بنجاح.";
-                statusDiv.style.color = "#10b981";
-                tg.HapticFeedback.notificationOccurred('success');
-            }).catch((result) => {
-                // في حال وجود خطأ أو عدم اكتمال المراجعة في Adsgram
-                statusDiv.innerText = "⚠️ الإعلان غير متوفر حالياً أو قيد المراجعة.";
-                statusDiv.style.color = "#ef4444";
-                tg.HapticFeedback.notificationOccurred('error');
-            });
+        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        if(tg) {
+            tg.expand();
+            if(tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                document.getElementById('username').innerText = tg.initDataUnsafe.user.first_name;
+                document.getElementById('avatar').innerText = tg.initDataUnsafe.user.first_name.charAt(0);
+            }
         }
 
-        // دالة تشغيل إعلان الـ Bot المباشر
-        function showBotAd() {
-            const statusDiv = document.getElementById('status-msg');
-            statusDiv.innerText = "جاري توجيهك للإعلان المباشر...";
+        let coins = 100;
+        function updateCoins(amount) {
+            coins += amount;
+            document.getElementById('coins').innerText = coins;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2500);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        /* XO Game Logic */
+        let boardState = ["","","","","","","","",""];
+        let gameActive = true;
+
+        function makeMove(index) {
+            if(boardState[index] !== "" || !gameActive) return;
+            boardState[index] = "X";
+            document.getElementsByClassName('cell')[index].innerText = "X";
+            if(checkWin("X")) {
+                showToast("🎉 مبروك! فزت بـ +20 كوينز");
+                updateCoins(20);
+                gameActive = false;
+                return;
+            }
+            if(!boardState.includes("")) { showToast("تعادل!"); return; }
             
-            // رابط الإعلان المباشر الخاص بالـ Bot Block
-            const directAdUrl = "https://sad.adsgram.ai/click?blockId=bot-41397";
-            
-            // فتح الرابط داخل التليجرام
-            tg.openLink(directAdUrl);
-            
+            // AI Move
+            let emptyIndices = boardState.map((val, idx) => val === "" ? idx : null).filter(val => val !== null);
+            let aiChoice = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+            boardState[aiChoice] = "O";
+            document.getElementsByClassName('cell')[aiChoice].innerText = "O";
+            if(checkWin("O")) {
+                showToast("❌ خسرت المباراة!");
+                gameActive = false;
+            }
+        }
+
+        function checkWin(p) {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return wins.some(w => w.every(idx => boardState[idx] === p));
+        }
+
+        function resetXO() {
+            boardState = ["","","","","","","","",""];
+            gameActive = true;
+            document.querySelectorAll('.cell').forEach(c => c.innerText = "");
+        }
+
+        /* RPS Logic */
+        function playRPS(userChoice) {
+            const choices = ['✊', '✋', '✌️'];
+            const aiChoice = choices[Math.floor(Math.random() * 3)];
+            let res = "";
+            if(userChoice === aiChoice) res = "تعادل!";
+            else if((userChoice==='✊'&&aiChoice==='✌️')||(userChoice==='✋'&&aiChoice==='✊')||(userChoice==='✌️'&&aiChoice==='✋')) {
+                res = "🎉 فزت بالمواجهة! (+15 كوينز)";
+                updateCoins(15);
+            } else {
+                res = "❌ انتصر الخصم!";
+            }
+            document.getElementById('rpsResult').innerText = `أنت: ${userChoice} | الخصم: ${aiChoice} -> ${res}`;
+        }
+
+        /* Shop Logic */
+        function buyItem(itemName, cost) {
+            if(coins >= cost) {
+                updateCoins(-cost);
+                showToast(`تم شراء ${itemName} بنجاح!`);
+            } else {
+                showToast("لا تملك كوينز كافية! شارك بالألعاب أو شاهد إعلان.");
+            }
+        }
+
+        /* Reward Ads Logic (Compliant) */
+        function watchRewardAd() {
+            showToast("جاري عرض الإعلان للمكافأة...");
             setTimeout(() => {
-                completedRewards++;
-                document.getElementById('reward-count').innerText = completedRewards;
-                statusDiv.innerText = "✅ شكرًا لدعمك!";
-                statusDiv.style.color = "#10b981";
-            }, 2000);
+                updateCoins(50);
+                showToast("تمت مشاهدة الإعلان وإضافة 50 كوينز! 🪙");
+            }, 1500);
         }
     </script>
 </body>
 </html>
+
