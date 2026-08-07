@@ -279,7 +279,8 @@
             toast("جاري تحميل الإعلان...");
 
             try {
-                const AdController = AdsgramSDK.init({ blockId: "41488" });
+                // تم التحديث برقم الـ UnitID الجديد الخاص بك
+                const AdController = AdsgramSDK.init({ blockId: "41585" });
 
                 AdController.show().then((result) => {
                     updateCoins(50);
