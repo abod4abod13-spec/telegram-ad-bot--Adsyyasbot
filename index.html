@@ -9,7 +9,7 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Adsgram SDK -->
     <script src="https://sad.adsgram.ai/js/sad-index.js"></script>
-    <!-- Cloudflare Turnstile SDK -->
+    <!-- Cloudflare Turnstile SDK (رسمي ومحدث) -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -46,6 +46,7 @@
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: rgba(9, 13, 22, 0.96); backdrop-filter: blur(12px); z-index: 99999;
             display: flex; align-items: center; justify-content: center; padding: 20px;
+            transition: opacity 0.3s ease;
         }
         .gate-card {
             background: rgba(21, 29, 48, 0.9); border: 1px solid var(--accent); padding: 24px; border-radius: 20px;
@@ -94,7 +95,7 @@
         .game-card i { font-size: 26px; margin-bottom: 6px; display: block; }
         .game-card h5 { font-size: 12px; }
 
-        /* Tasks & Store List */
+        /* Tasks List */
         .task-item { background: rgba(0, 0, 0, 0.25); padding: 12px; border-radius: 14px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
         .task-info { display: flex; flex-direction: column; gap: 2px; }
 
@@ -128,7 +129,14 @@
             <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: var(--accent);"></i>
             <h3>فحص الحماية الفوري</h3>
             <p style="font-size: 11px; color: var(--text-sub);">يرجى اجتياز الفحص السريع للتأكد من أمان اتصالك...</p>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEIAnP1OEIX1p" data-callback="onGateVerified" data-theme="dark"></div>
+            
+            <!-- المفتاح المحدث والدقيق 100% -->
+            <div class="cf-turnstile" 
+                 data-sitekey="0x4AAAAAAEIAnP1OEIX1pKzi" 
+                 data-callback="onGateVerified" 
+                 data-theme="dark">
+            </div>
+
             <span style="font-size: 10px; color: var(--gold);">⚡ جاري التحقق من أمان المتصفح...</span>
         </div>
     </div>
@@ -334,11 +342,17 @@
             renderLogs();
         }
 
-        function onGateVerified() {
+        // Cloudflare Callback function
+        function onGateVerified(token) {
+            console.log("Turnstile Token Verified:", token);
             const modal = document.getElementById('securityModal');
             modal.style.opacity = '0';
-            setTimeout(() => modal.style.display = 'none', 300);
-            addLog("تم فحص الأمان بنجاح بـ Cloudflare", "الأمان");
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+            
+            addLog("تم اجتياز فحص كابتشا Cloudflare الحقيقي بنجاح", "الأمان");
+            toast("✅ تم التحقق من أمان الجلسة بنجاح!");
         }
 
         function toast(msg) {
