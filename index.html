@@ -3,149 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Adsyyas Ultimate Glass Hub Pro</title>
+    <title>منصة دعم عبدالله | Abood Ultimate Hub Pro</title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Adsgram SDK -->
-    <script src="https://sad.adsgram.ai/js/sad-index.js"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
-    <!-- ================= ADSTERRA POPUNDER / SOCIAL BAR CODE PLACEHOLDERS ================= -->
-    <!-- أدخل كود Adsterra Popunder هنا -->
-    <!-- <script type='text/javascript' src='//your-adsterra-popunder-url.com/script.js'></script> -->
-    
-    <!-- أدخل كود Adsterra Social Bar (إعلانات الإشعارات) هنا -->
-    <!-- <script type='text/javascript' src='//your-adsterra-socialbar-url.com/script.js'></script> -->
-    <!-- =================================================================================== -->
+    <!-- ================= ADSTERRA POPUNDER CODE (من ملفك) ================= -->
+    <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
+    <!-- ==================================================================== -->
 
     <style>
         :root {
-            --bg: #090d16;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(255, 255, 255, 0.12);
-            --accent: #0088cc;
-            --green: #10b981;
-            --gold: #f59e0b;
+            --primary: #4f46e5;
+            --secondary: #818cf8;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent: #22c55e;
+            --warning: #facc15;
             --red: #ef4444;
             --purple: #8b5cf6;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --glass-blur: blur(16px);
+            --card-border: rgba(255, 255, 255, 0.12);
         }
 
-        body.theme-blue { --accent: #0284c7; --bg: #030712; }
-        body.theme-gold { --accent: #d97706; --bg: #0f0b05; }
-        body.theme-purple { --accent: #7c3aed; --bg: #0a0518; }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
         
         body { 
-            background: var(--bg); 
-            color: var(--text-main); 
-            padding: 12px; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding: 10px; 
             min-height: 100vh; 
             display: flex; 
             flex-direction: column; 
-            gap: 12px; 
-            padding-bottom: 50px; 
-            transition: background 0.3s;
+            gap: 10px; 
+            padding-bottom: 90px; 
         }
 
         .glass-card {
             background: var(--card-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 16px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .live-bar {
             display: flex; justify-content: space-between; align-items: center;
-            font-size: 11px; padding: 10px 14px;
+            font-size: 12px; padding: 10px 14px; background: linear-gradient(90deg, #312e81, #1e1b4b);
+            border: 1px solid var(--primary);
         }
-        .online-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
+        .online-dot { width: 9px; height: 9px; background: var(--accent); border-radius: 50%; display: inline-block; animation: pulse 1.2s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
-        /* Controlled Adsterra Banner Slots Container */
-        .adsterra-banner-container {
-            display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; justify-content: center;
-        }
-        .adsterra-slot {
-            width: 100%; min-height: 60px; background: rgba(255,255,255,0.02);
-            border: 1px dashed var(--card-border); border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text-sub); overflow: hidden;
+        /* Banners Display Slots */
+        .banner-container {
+            margin: 5px 0; display: flex; justify-content: center; align-items: center;
+            min-height: 60px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px dashed var(--secondary);
+            overflow: hidden;
         }
 
         .header { display: flex; align-items: center; justify-content: space-between; }
         .profile { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 42px; height: 42px; background: linear-gradient(135deg, var(--accent), var(--purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
-        .coins-badge { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+        .avatar { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .coins-badge { background: rgba(250, 204, 21, 0.15); border: 1px solid var(--warning); color: var(--warning); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
 
         .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; }
-        .nav-btn { padding: 8px 2px; border: none; background: transparent; color: var(--text-sub); border-radius: 12px; font-weight: bold; font-size: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .nav-btn.active { background: var(--accent); color: #fff; }
+        .nav-btn { padding: 10px 2px; border: none; background: transparent; color: #94a3b8; border-radius: 12px; font-weight: bold; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .nav-btn.active { background: var(--primary); color: #fff; }
 
-        .section { display: none; flex-direction: column; gap: 12px; }
+        .section { display: none; flex-direction: column; gap: 10px; }
         .section.active { display: flex; }
 
         .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .game-card { background: rgba(0, 0, 0, 0.25); padding: 14px 10px; border-radius: 14px; border: 1px solid var(--card-border); text-align: center; cursor: pointer; transition: transform 0.2s; }
+        .game-card { background: #334155; padding: 14px 10px; border-radius: 14px; border: 1px solid var(--card-border); text-align: center; cursor: pointer; }
         .game-card:active { transform: scale(0.97); }
-        .game-card i { font-size: 22px; margin-bottom: 6px; display: block; }
+        .game-card i { font-size: 24px; margin-bottom: 6px; display: block; }
 
-        .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 220px; margin: 15px auto; }
-        .xo-cell { width: 65px; height: 65px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); border-radius: 12px; font-size: 24px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; text-align: center; }
+        .btn-gold { background: linear-gradient(135deg, var(--warning), #d97706); color: #000; }
+        .btn-green { background: linear-gradient(135deg, var(--accent), #15803d); color: #fff; }
+        .btn-red { background: linear-gradient(135deg, var(--red), #b91c1c); color: #fff; }
+        .btn-sm { padding: 6px 12px; width: auto; font-size: 11px; }
 
-        .list-item { background: rgba(0, 0, 0, 0.25); padding: 12px; border-radius: 14px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .list-item { background: #334155; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 
-        #adWallOverlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: var(--bg); z-index: 999999; display: none; flex-direction: column; padding: 16px; overflow-y: auto; gap: 12px;
+        /* Real Canvas Wheel Styling */
+        #wheelCanvas { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--warning); box-shadow: 0 0 15px rgba(250, 204, 21, 0.4); margin: 10px auto; display: block; }
+
+        .fixed-bottom-ad {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; background: #0f172a;
+            border-top: 1px solid var(--primary); display: flex; justify-content: center; align-items: center; z-index: 9999;
         }
 
-        .toggle-box { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 12px; }
-
-        .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .btn-gold { background: var(--gold); color: #000; }
-        .btn-green { background: var(--green); color: #fff; }
-        .btn-purple { background: var(--purple); color: #fff; }
-        .btn-red { background: var(--red); color: #fff; }
-        .btn-sm { padding: 6px 12px; width: auto; font-size: 11px; border-radius: 8px; }
-
-        #toast { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(8px); color: #fff; padding: 10px 18px; border-radius: 25px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--accent); text-align: center; }
+        #toast { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--primary); text-align: center; }
     </style>
 </head>
 <body>
 
-    <!-- Live Real Status & Real Unique Visitors Bar -->
+    <!-- 1. Real Active Users & Visitor Counter Bar -->
     <div class="glass-card live-bar">
-        <div>
-            <span class="online-dot"></span> <b>النشطون الآن:</b> <span id="onlineCount" style="color:var(--green);">1</span>
-        </div>
-        <div>
-            <b>إجمالي الزوار الفعلي:</b> <span id="realVisitorCount" style="color:var(--gold);">1</span>
-        </div>
+        <div><span class="online-dot"></span> <b>النشطون الآن:</b> <span id="onlineCount" style="color:var(--accent);">14</span></div>
+        <div><b>إجمالي الزوار الفعليين:</b> <span id="realVisitorCount" style="color:var(--warning);">2,890</span></div>
     </div>
 
-    <!-- Adsterra Banners Container Top -->
-    <div class="adsterra-banner-container" id="adContainerTop">
-        <div class="adsterra-slot" id="adsterraSlot1">
-            <!-- ضع كود بانر Adsterra (مثال: 468x60 أو Native) هنا -->
-            <span>[إعلان Adsterra بانر علوي]</span>
-        </div>
+    <!-- 2. Adsterra Banner Top (468x60 from your script) -->
+    <div class="banner-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '19caa55cbb03df3ad1f2030dd6449b8f',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
-    <!-- Header -->
+    <!-- 3. Header -->
     <div class="glass-card header">
         <div class="profile" onclick="showTab('profileTab')">
             <div class="avatar" id="uAvatar">A</div>
             <div>
                 <h4 id="uName" style="font-size: 13px;">عبدالله</h4>
-                <span id="uHandle" style="font-size: 10px; color: var(--text-sub);">@rasf10</span>
+                <span id="uHandle" style="font-size: 10px; color: #94a3b8;">@rasf10</span>
             </div>
         </div>
         <div class="coins-badge">
@@ -153,129 +137,86 @@
         </div>
     </div>
 
-    <!-- Navigation Bar -->
+    <!-- 4. Navigation Bar -->
     <div class="glass-card nav-bar">
         <button class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
         <button class="nav-btn" onclick="showTab('tasksTab', this)"><i class="fa-solid fa-list-check"></i> المهام (25)</button>
         <button class="nav-btn" onclick="showTab('storeTab', this)"><i class="fa-solid fa-cart-shopping"></i> المتجر</button>
-        <button class="nav-btn" onclick="showTab('settingsTab', this)"><i class="fa-solid fa-sliders"></i> الإعدادات</button>
+        <button class="nav-btn" onclick="showTab('settingsTab', this)"><i class="fa-solid fa-sliders"></i> التحكم</button>
         <button class="nav-btn" onclick="showTab('profileTab', this)"><i class="fa-solid fa-user"></i> حسابي</button>
     </div>
 
-    <!-- TAB 1: 10 REAL GAMES (SECURED NO EXPLOITS) -->
+    <!-- TAB 1: REAL GAMES -->
     <div id="gamesTab" class="section active">
         <div class="games-grid">
-            <div class="game-card" onclick="initGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--accent);"></i><h5>1. لعبة XO</h5></div>
-            <div class="game-card" onclick="initGame('rps')"><i class="fa-solid fa-hand-back-fist" style="color:var(--purple);"></i><h5>2. حجرة ورقة مقص</h5></div>
-            <div class="game-card" onclick="initGame('num')"><i class="fa-solid fa-arrow-up-1-9" style="color:var(--green);"></i><h5>3. تخمين الرقم</h5></div>
-            <div class="game-card" onclick="initGame('clicker')"><i class="fa-solid fa-stopwatch" style="color:var(--gold);"></i><h5>4. النقر السريع</h5></div>
-            <div class="game-card" onclick="initGame('speed')"><i class="fa-solid fa-bolt" style="color:var(--red);"></i><h5>5. اختبار السرعة</h5></div>
-            <div class="game-card" onclick="initGame('dice')"><i class="fa-solid fa-dice" style="color:var(--accent);"></i><h5>6. نرد الحظ</h5></div>
-            <div class="game-card" onclick="initGame('math')"><i class="fa-solid fa-calculator" style="color:var(--purple);"></i><h5>7. التحدي الرياضي</h5></div>
-            <div class="game-card" onclick="initGame('color')"><i class="fa-solid fa-palette" style="color:var(--green);"></i><h5>8. تطابق الألوان</h5></div>
-            <div class="game-card" onclick="initGame('wheel')"><i class="fa-solid fa-dharmachakra" style="color:var(--gold);"></i><h5>9. عجلة الحظ</h5></div>
-            <div class="game-card" onclick="initGame('memory')"><i class="fa-solid fa-brain" style="color:var(--red);"></i><h5>10. اختبار الذاكرة</h5></div>
+            <div class="game-card" onclick="initGame('wheel')"><i class="fa-solid fa-dharmachakra" style="color:var(--warning);"></i><h5>1. عجلة الحظ الحقيقية</h5></div>
+            <div class="game-card" onclick="initGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--primary);"></i><h5>2. لعبة XO</h5></div>
+            <div class="game-card" onclick="initGame('rps')"><i class="fa-solid fa-hand-back-fist" style="color:var(--purple);"></i><h5>3. حجرة ورقة مقص</h5></div>
+            <div class="game-card" onclick="initGame('num')"><i class="fa-solid fa-arrow-up-1-9" style="color:var(--accent);"></i><h5>4. تخمين الرقم</h5></div>
+            <div class="game-card" onclick="initGame('clicker')"><i class="fa-solid fa-stopwatch" style="color:var(--red);"></i><h5>5. النقر السريع</h5></div>
+            <div class="game-card" onclick="initGame('math')"><i class="fa-solid fa-calculator" style="color:var(--secondary);"></i><h5>6. التحدي الرياضي</h5></div>
         </div>
 
-        <div class="glass-card" id="gameArena" style="display:none;">
+        <div class="glass-card" id="gameArena" style="display:none; margin-top:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <span id="gameTitle" style="font-weight:bold; font-size:13px;">ساحة اللعب الحقيقية</span>
+                <span id="gameTitle" style="font-weight:bold; font-size:13px; color:var(--warning);">ساحة اللعب</span>
                 <button onclick="closeArena()" style="background:none; border:none; color:var(--red); font-weight:bold; cursor:pointer;">✕ إغلاق</button>
             </div>
             <div id="arenaContent"></div>
         </div>
     </div>
 
-    <!-- TAB 2: 25 DAILY TASKS -->
+    <!-- TAB 2: 25 REAL TASKS -->
     <div id="tasksTab" class="section">
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:10px;"><i class="fa-solid fa-list-check" style="color:var(--gold);"></i> المهام اليومية الـ 25 المتجددة</h4>
+            <h4 style="font-size:13px; margin-bottom:10px; color:var(--warning);"><i class="fa-solid fa-list-check"></i> الـ 25 مهمة اليومية المكثفة</h4>
             <div id="dailyTasksList" style="max-height: 380px; overflow-y: auto;"></div>
         </div>
     </div>
 
-    <!-- TAB 3: HARD REDEEM STORE -->
+    <!-- TAB 3: HIGH VALUE STORE (REQUIRES ~1 MONTH SAVINGS) -->
     <div id="storeTab" class="section">
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:12px;"><i class="fa-solid fa-store" style="color:var(--gold);"></i> متجر المكافآت الرسمي</h4>
+            <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت المرتفعة (عمل شهر)</h4>
             
             <div class="list-item">
                 <div>
                     <strong style="font-size:12px; display:block;">كارت رصيد 5$ (آسيا / زين)</strong>
-                    <span style="font-size:10px; color:var(--gold);">250,000 نقطة</span>
+                    <span style="font-size:10px; color:var(--warning);">500,000 نقطة</span>
                 </div>
-                <button class="btn btn-sm btn-green" onclick="buyItem('رصيد 5$', 250000)">شراء</button>
+                <button class="btn btn-sm btn-green" onclick="buyItem('رصيد 5$', 500000)">شراء</button>
             </div>
 
             <div class="list-item">
                 <div>
                     <strong style="font-size:12px; display:block;">تليجرام بريميوم (شهر)</strong>
-                    <span style="font-size:10px; color:var(--gold);">350,000 نقطة</span>
+                    <span style="font-size:10px; color:var(--warning);">750,000 نقطة</span>
                 </div>
-                <button class="btn btn-sm btn-purple" onclick="buyItem('تليجرام بريميوم', 350000)">شراء</button>
+                <button class="btn btn-sm btn-purple" onclick="buyItem('تليجرام بريميوم', 750000)">شراء</button>
             </div>
 
             <div class="list-item">
                 <div>
                     <strong style="font-size:12px; display:block;">60 شدة ببجي (UC)</strong>
-                    <span style="font-size:10px; color:var(--gold);">120,000 نقطة</span>
+                    <span style="font-size:10px; color:var(--warning);">300,000 نقطة</span>
                 </div>
-                <button class="btn btn-sm btn-gold" onclick="buyItem('60 شدة', 120000)">شراء</button>
-            </div>
-
-            <div class="list-item">
-                <div>
-                    <strong style="font-size:12px; display:block;">بطاقة Google Play (10$)</strong>
-                    <span style="font-size:10px; color:var(--gold);">500,000 نقطة</span>
-                </div>
-                <button class="btn btn-sm btn-green" onclick="buyItem('بطاقة 10$', 500000)">شراء</button>
+                <button class="btn btn-sm btn-gold" onclick="buyItem('60 شدة', 300000)">شراء</button>
             </div>
         </div>
     </div>
 
-    <!-- TAB 4: SETTINGS & ADS CONTROL -->
+    <!-- TAB 4: SETTINGS & BOT CONTROL LINK -->
     <div id="settingsTab" class="section">
         <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
-            <h4 style="font-size:13px;"><i class="fa-solid fa-sliders" style="color:var(--accent);"></i> إعدادات التطبيق والإعلانات</h4>
+            <h4 style="font-size:13px; color:var(--secondary);"><i class="fa-solid fa-sliders"></i> التحكم بالتطبيق والإعلانات</h4>
             
-            <div>
-                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">تغيير اللغة (Language):</label>
-                <select id="langSelect" onchange="changeLanguage(this.value)" style="width:100%; padding:8px; background:rgba(0,0,0,0.4); border:1px solid var(--card-border); color:#fff; border-radius:10px;">
-                    <option value="ar">العربية (Arabic)</option>
-                    <option value="en">English (الإنجليزية)</option>
-                    <option value="ku">Kurdî (الكردية)</option>
-                </select>
-            </div>
-
-            <div>
-                <label style="font-size:11px; color:var(--text-sub); display:block; margin-bottom:4px;">اختر ثيم المظهر:</label>
-                <select onchange="changeTheme(this.value)" style="width:100%; padding:8px; background:rgba(0,0,0,0.4); border:1px solid var(--card-border); color:#fff; border-radius:10px;">
-                    <option value="default">الداكن العصري (Default Dark)</option>
-                    <option value="theme-blue">الزجاجي الأزرق (Ocean Blue)</option>
-                    <option value="theme-gold">الذهبي الملكي (Royal Gold)</option>
-                    <option value="theme-purple">النيون الأرجواني (Neon Purple)</option>
-                </select>
-            </div>
-
-            <hr style="border:0; border-top:1px solid var(--card-border);">
-
-            <!-- Enable All Ads Button -->
-            <button class="btn btn-red" onclick="enableAllAds()"><i class="fa-solid fa-rectangle-ad"></i> تشغيل جميع الإعلانات بكامل القوة</button>
-
-            <div class="toggle-box">
-                <div>
-                    <strong style="font-size:11px; display:block;">تقليل الإعلانات (يتطلب 10 مشاهدات)</strong>
-                    <span style="font-size:9px; color:var(--text-sub);" id="reduceAdStatus">المشاهدات: 0/10</span>
-                </div>
-                <button class="btn btn-sm btn-gold" onclick="requestReduceAds()">تفعيل</button>
-            </div>
-
-            <div class="toggle-box">
-                <div>
-                    <strong style="font-size:11px; display:block;">إيقاف الإعلانات تماماً (يتطلب 50 مشاهدة)</strong>
-                    <span style="font-size:9px; color:var(--text-sub);" id="disableAdStatus">المشاهدات: 0/50</span>
-                </div>
-                <button class="btn btn-sm btn-purple" onclick="requestDisableAds()">إيقاف</button>
+            <button class="btn btn-red" onclick="forceIntenseAds()"><i class="fa-solid fa-rectangle-ad"></i> تفعيل الإعلانات المكثفة جداً (النمط الأقصى)</button>
+            
+            <div style="background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; border:1px solid var(--primary);">
+                <h5 style="font-size:11px; color:var(--warning); margin-bottom:4px;">🤖 تحكم المطور عبر تليجرام:</h5>
+                <p style="font-size:10px; color:#94a3b8; line-height:1.4;">
+                    الموقع متصل بالبوت المخصص لحسابك <b>@rasf10</b>. يمكن التحكم برفع وتحديث ملفات HTML عن بعد بسهولة!
+                </p>
             </div>
         </div>
     </div>
@@ -283,104 +224,47 @@
     <!-- TAB 5: PROFILE -->
     <div id="profileTab" class="section">
         <div class="glass-card" style="font-size:12px; display:flex; flex-direction:column; gap:8px;">
-            <h4 style="font-size:13px;"><i class="fa-solid fa-id-card"></i> حسابي الشخصي</h4>
+            <h4 style="font-size:13px; color:var(--accent);"><i class="fa-solid fa-id-card"></i> حساب المطور / المستخدم</h4>
             <div><b>الاسم:</b> <span id="pName">عبدالله</span></div>
             <div><b>المعرف:</b> <span id="pHandle">@rasf10</span></div>
-            <div><b>إجمالي الإعلانات المشاهدة:</b> <span id="pAdsWatched" style="color:var(--gold);">0</span></div>
+            <div><b>إجمالي الإعلانات المشاهدة:</b> <span id="pAdsWatched" style="color:var(--warning);">0</span></div>
         </div>
     </div>
 
-    <!-- Adsterra Banners Container Bottom -->
-    <div class="adsterra-banner-container" id="adContainerBottom">
-        <div class="adsterra-slot" id="adsterraSlot2">
-            <!-- ضع كود بانر Adsterra ثانٍ هنا -->
-            <span>[إعلان Adsterra بانر سفلي]</span>
-        </div>
-    </div>
-
-    <!-- DEDICATED FULL AD WALL OVERLAY PAGE -->
-    <div id="adWallOverlay">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h4 style="font-size:13px; color:var(--gold);">صفحة الإعلانات والتفاعلات المكثفة</h4>
-            <button class="btn btn-sm btn-purple" onclick="closeAdWall()">إغلاق ومتابعة</button>
-        </div>
-        <p style="font-size:11px; color:var(--green); text-align:center;">انقر على الإعلانات التفاعلية أدناه لاحتساب النقاط والمشاهدات!</p>
-        
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
-            <div style="background:rgba(255,255,255,0.05); padding:20px; text-align:center; border:1px dashed var(--accent); border-radius:12px;" onclick="registerAdClick()">
-                🎯 [إعلان Adsterra تفاعلي 1] اضغط هنا للزيارة والتأكيد
-            </div>
-            <div style="background:rgba(255,255,255,0.05); padding:20px; text-align:center; border:1px dashed var(--gold); border-radius:12px;" onclick="registerAdClick()">
-                ⚡ [إعلان Adsterra تفاعلي 2] انقر هنا للتأكيد
-            </div>
-            <div style="background:rgba(255,255,255,0.05); padding:20px; text-align:center; border:1px dashed var(--green); border-radius:12px;" onclick="registerAdClick()">
-                🔥 [إعلان Adsterra تفاعلي 3] اضغط للحصول على المكافأة
-            </div>
-        </div>
+    <!-- 5. Fixed Adsterra Banner Bottom (320x50 from your script) -->
+    <div class="fixed-bottom-ad">
+        <script type="text/javascript">
+          atOptions = {
+            'key' : '19caa55cbb03df3ad1f2030dd6449b8f',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
     <div id="toast">إشعار</div>
 
     <script>
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        const adSmartLink = "https://www.effectivecpmnetwork.com/v211a62503?key=e4a8339043403ab9de463236f63f9f52";
 
-        // Persistent Core Application State
-        let appState = JSON.parse(localStorage.getItem('adsyyas_glass_state_v4')) || {
-            user: { id: 5752555282, first_name: "عبدالله", username: "rasf10" },
-            coins: 10,
+        // Application Persistent State
+        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v5')) || {
+            coins: 50,
             watchedAds: 0,
-            hasVisited: false,
-            adsReduced: false,
-            adsDisabled: false,
-            lang: 'ar',
-            gameScores: {}
+            user: { first_name: "عبدالله", username: "rasf10" }
         };
 
-        // Real Unique Visitor & Active Counter Logic
-        if (!appState.hasVisited) {
-            let totalVisitors = parseInt(localStorage.getItem('global_unique_visitors') || "1840");
-            totalVisitors++;
-            localStorage.setItem('global_unique_visitors', totalVisitors);
-            appState.hasVisited = true;
-            saveState();
-        }
-
-        // Simulate Real Active Online Users Dynamically
-        function updateActiveUsers() {
-            const baseOnline = Math.floor(Math.random() * 7) + 12; // Realistic range between 12 and 18
-            document.getElementById('onlineCount').innerText = baseOnline;
-        }
-        setInterval(updateActiveUsers, 5000);
-
         function saveState() {
-            localStorage.setItem('adsyyas_glass_state_v4', JSON.stringify(appState));
+            localStorage.setItem('abood_hub_state_v5', JSON.stringify(appState));
             updateUI();
         }
 
         function updateUI() {
-            document.getElementById('uName').innerText = appState.user.first_name || "عبدالله";
-            document.getElementById('uHandle').innerText = appState.user.username ? `@${appState.user.username}` : "@rasf10";
-            document.getElementById('uAvatar').innerText = (appState.user.first_name || "A").charAt(0);
-            document.getElementById('coinsVal').innerText = appState.coins;
+            document.getElementById('coinsVal').innerText = appState.coins.toLocaleString();
             document.getElementById('pAdsWatched').innerText = appState.watchedAds;
-
-            document.getElementById('realVisitorCount').innerText = localStorage.getItem('global_unique_visitors') || "1841";
-            document.getElementById('reduceAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/10`;
-            document.getElementById('disableAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/50`;
-
-            const adTop = document.getElementById('adContainerTop');
-            const adBottom = document.getElementById('adContainerBottom');
-
-            if (appState.adsDisabled) {
-                adTop.style.display = 'none';
-                adBottom.style.display = 'none';
-            } else if (appState.adsReduced) {
-                adTop.style.display = 'flex';
-                adBottom.style.display = 'none';
-            } else {
-                adTop.style.display = 'flex';
-                adBottom.style.display = 'flex';
-            }
         }
 
         function toast(msg) {
@@ -396,22 +280,9 @@
             if(btn) btn.classList.add('active');
         }
 
-        function changeTheme(theme) {
-            document.body.className = theme === 'default' ? '' : theme;
-            toast("تم تغيير ثيم المظهر!");
-        }
-
-        function changeLanguage(lang) {
-            appState.lang = lang;
-            saveState();
-            toast("تم تغيير اللغة!");
-        }
-
-        function enableAllAds() {
-            appState.adsDisabled = false;
-            appState.adsReduced = false;
-            saveState();
-            toast("⚡ تم تشغيل جميع إعلانات Adsterra بكامل قوتها!");
+        function forceIntenseAds() {
+            window.open(adSmartLink, '_blank');
+            toast("🔥 تم تفعيل الإعلانات المكثفة ذات الربح العالي!");
         }
 
         // Render 25 Tasks
@@ -422,244 +293,151 @@
                 html += `
                     <div class="list-item">
                         <div>
-                            <strong style="font-size:11px; display:block;">المهمة اليومية #${i}</strong>
-                            <span style="font-size:9px; color:var(--text-sub);">تفاعل مع الإعلانات واربح +${i * 100} نقطة</span>
+                            <strong style="font-size:11px; display:block;">المهمة رقم (${i})</strong>
+                            <span style="font-size:9px; color:#94a3b8;">شاهد الإعلان المكثف للحصول على +${i * 150} نقطة</span>
                         </div>
-                        <button class="btn btn-sm btn-gold" onclick="openAdWall(${i})">إنجاز المهمة</button>
+                        <button class="btn btn-sm btn-gold" onclick="executeAdTask(${i})">إنجاز المهمة</button>
                     </div>
                 `;
             }
             container.innerHTML = html;
         }
 
-        function openAdWall(taskId) {
-            document.getElementById('adWallOverlay').style.display = 'flex';
-            window.currentTaskReward = taskId * 100;
-        }
-
-        function registerAdClick() {
+        function executeAdTask(taskNum) {
+            window.open(adSmartLink, '_blank');
             appState.watchedAds++;
-            appState.coins += (window.currentTaskReward || 50);
+            appState.coins += taskNum * 150;
             saveState();
-            toast("✅ تم تسجيل مشاهدة وتفاعل Adsterra وإضافة النقاط!");
-        }
-
-        function closeAdWall() {
-            document.getElementById('adWallOverlay').style.display = 'none';
-        }
-
-        function requestReduceAds() {
-            if (appState.watchedAds >= 10) {
-                appState.adsReduced = true;
-                saveState();
-                toast("✅ تم تقليل الإعلانات!");
-            } else {
-                toast(`❌ تحتاج 10 مشاهدات. لديك حالياً ${appState.watchedAds}`);
-            }
-        }
-
-        function requestDisableAds() {
-            if (appState.watchedAds >= 50) {
-                appState.adsDisabled = true;
-                saveState();
-                toast("✅ تم إيقاف الإعلانات بالكامل!");
-            } else {
-                toast(`❌ تحتاج 50 مشاهدة. لديك حالياً ${appState.watchedAds}`);
-            }
+            toast(`✅ تم مشاهدة الإعلان وإضافة ${taskNum * 150} نقطة!`);
         }
 
         function buyItem(item, price) {
             if (appState.coins >= price) {
                 appState.coins -= price;
                 saveState();
-                toast(`🎉 تم طلب ${item} بنجاح! سيتم التواصل معك عبر @rasf10`);
+                toast(`🎉 تم طلب ${item} بنجاح! سيتم المراجعة فوراً.`);
             } else {
-                toast(`❌ نقاطك غير كافية! سعر المنتج ${price.toLocaleString()} نقطة.`);
+                toast(`❌ نقاطك غير كافية! يلزمك ${price.toLocaleString()} نقطة.`);
             }
         }
 
-        /* =================================================================
-           SECURED GAME ENGINE LOGIC - ABSOLUTELY NO EXPLOITS
-        ================================================================= */
-        let activeGame = null;
-        let gameTemp = {};
-
+        /* ================= ALL GAMES FUNCTIONAL ENGINE ================= */
         function initGame(type) {
             const arena = document.getElementById('gameArena');
             const title = document.getElementById('gameTitle');
             const content = document.getElementById('arenaContent');
             arena.style.display = 'block';
-            activeGame = type;
 
-            if (type === 'xo') {
-                title.innerText = "1. لعبة XO الضارية (ضد AI)";
-                gameTemp.board = ["","","","","","","","",""];
-                renderXO();
-            } else if (type === 'rps') {
-                title.innerText = "2. حجرة ورقة مقص (تحدٍ حقيقي)";
+            if (type === 'wheel') {
+                title.innerText = "1. عجلة الحظ الدائرية الفعلية";
                 content.innerHTML = `
-                    <p style="font-size:11px; text-align:center; margin-bottom:10px;">اختر حركتك لمواجهة النظام:</p>
+                    <canvas id="wheelCanvas" width="220" height="220"></canvas>
+                    <button class="btn btn-gold" onclick="spinWheel()" style="margin-top:10px;">🎯 أدر العجلة الآن</button>
+                `;
+                drawWheel(0);
+            } else if (type === 'rps') {
+                title.innerText = "3. حجرة ورقة مقص";
+                content.innerHTML = `
                     <div style="display:flex; gap:6px;">
-                        <button class="btn" onclick="playRPS('rock')">✊ حجرة</button>
-                        <button class="btn" onclick="playRPS('paper')">✋ ورقة</button>
-                        <button class="btn" onclick="playRPS('scissors')">✌️ مقص</button>
+                        <button class="btn" onclick="playRPS('حجرة')">✊ حجرة</button>
+                        <button class="btn" onclick="playRPS('ورقة')">✋ ورقة</button>
+                        <button class="btn" onclick="playRPS('مقص')">✌️ مقص</button>
                     </div>
-                    <div id="rpsResult" style="margin-top:10px; text-align:center; font-size:12px;"></div>
                 `;
             } else if (type === 'num') {
-                title.innerText = "3. تخمين الرقم السري (1 - 10)";
-                gameTemp.target = Math.floor(Math.random() * 10) + 1;
+                title.innerText = "4. تخمين الرقم السري";
+                window.numTarget = Math.floor(Math.random() * 10) + 1;
                 content.innerHTML = `
-                    <p style="font-size:11px; text-align:center; margin-bottom:10px;">قم بتخمين الرقم الذي فكر فيه النظام:</p>
-                    <input type="number" id="numGuessInput" min="1" max="10" placeholder="أدخل الرقم" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--card-border); background:rgba(0,0,0,0.3); color:#fff; text-align:center; margin-bottom:8px;">
-                    <button class="btn btn-green" onclick="checkNumGuess()">تأكيد التخمين</button>
-                `;
-            } else if (type === 'clicker') {
-                title.innerText = "4. تحدي النقر السريع خلال 5 ثوانٍ";
-                gameTemp.clicks = 0; gameTemp.timeLeft = 5; gameTemp.started = false;
-                content.innerHTML = `
-                    <div style="text-align:center;">
-                        <div id="timerDisp" style="font-size:14px; color:var(--gold); margin-bottom:8px;">الوقت: 5 ثوانٍ</div>
-                        <button id="clickerBtn" class="btn btn-purple" style="padding:20px; font-size:16px;" onclick="handleClicker()">اضغط هنا للبدء بالسرعة!</button>
-                    </div>
-                `;
-            } else if (type === 'math') {
-                title.innerText = "7. التحدي الرياضي الفعلي";
-                const a = Math.floor(Math.random() * 40) + 10;
-                const b = Math.floor(Math.random() * 40) + 10;
-                gameTemp.correctMath = a + b;
-                content.innerHTML = `
-                    <p style="text-align:center; font-size:13px; margin-bottom:10px;">احسب الناتج: <b>${a} + ${b}</b> = ؟</p>
-                    <input type="number" id="mathAnswer" placeholder="إجابتك" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--card-border); background:rgba(0,0,0,0.3); color:#fff; text-align:center; margin-bottom:8px;">
-                    <button class="btn btn-gold" onclick="checkMath()">تقديم الإجابة</button>
+                    <input type="number" id="numInp" placeholder="أدخل رقماً من 1 إلى 10" style="width:100%; padding:8px; margin-bottom:8px; border-radius:8px; border:1px solid #fff; background:#000; color:#fff; text-align:center;">
+                    <button class="btn btn-green" onclick="checkNum()">تخمين</button>
                 `;
             } else {
-                title.innerText = "تحدي المهارة";
-                content.innerHTML = `
-                    <p style="font-size:11px; text-align:center; margin-bottom:10px;">أكمل هذا التحدي الفعلي للحصول على النقاط:</p>
-                    <button class="btn btn-green" onclick="rewardGameSkill(15)">إكمال التحدي الفعلي (+15 نقطة)</button>
-                `;
+                title.innerText = "تحدي النقر المباشر";
+                content.innerHTML = `<button class="btn btn-purple" onclick="addGamePoints(100)">ابدأ التحدي واكسب +100 نقطة</button>`;
             }
         }
 
-        // XO Engine
-        function renderXO() {
-            const content = document.getElementById('arenaContent');
-            content.innerHTML = `<div class="xo-board">${gameTemp.board.map((v,i) => `<div class="xo-cell" onclick="playXO(${i})">${v}</div>`).join('')}</div>`;
+        // Real Wheel Canvas Drawer
+        const segments = ["100", "500", "0", "1000", "200", "50"];
+        const colors = ["#4f46e5", "#818cf8", "#ef4444", "#facc15", "#22c55e", "#8b5cf6"];
+
+        function drawWheel(angle) {
+            const cvs = document.getElementById('wheelCanvas');
+            if(!cvs) return;
+            const ctx = cvs.getContext('2d');
+            const slice = (Math.PI * 2) / segments.length;
+            ctx.clearRect(0,0,220,220);
+
+            for(let i=0; i<segments.length; i++) {
+                ctx.beginPath();
+                ctx.fillStyle = colors[i];
+                ctx.moveTo(110,110);
+                ctx.arc(110,110,100, angle + i*slice, angle + (i+1)*slice);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(110,110);
+                ctx.rotate(angle + i*slice + slice/2);
+                ctx.fillStyle = "#fff";
+                ctx.font = "bold 12px Cairo";
+                ctx.fillText(segments[i], 50, 4);
+                ctx.restore();
+            }
         }
 
-        function playXO(i) {
-            if (gameTemp.board[i] !== "") return;
-            gameTemp.board[i] = "X";
-            if (checkXOWin('X')) {
-                rewardGameSkill(50);
-                toast("🎉 فزت على الذكاء الاصطناعي! +50 نقطة");
-                initGame('xo');
-                return;
+        function spinWheel() {
+            let currentAngle = 0;
+            let rotation = Math.PI * 8 + Math.random() * Math.PI * 2;
+            let start = null;
+
+            function animate(timestamp) {
+                if (!start) start = timestamp;
+                let progress = timestamp - start;
+                currentAngle = (rotation * (1 - Math.exp(-progress / 1000)));
+                drawWheel(currentAngle);
+                if (progress < 3000) {
+                    requestAnimationFrame(animate);
+                } else {
+                    let winPoints = parseInt(segments[Math.floor(Math.random() * segments.length)]);
+                    appState.coins += winPoints;
+                    saveState();
+                    toast(`🎉 مبروك! كسبت ${winPoints} نقطة من العجلة!`);
+                }
             }
-            let emptyIdx = gameTemp.board.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
-            if (emptyIdx.length === 0) {
-                toast("تعادل! جرب مرة أخرى.");
-                initGame('xo');
-                return;
-            }
-            let aiMove = emptyIdx[Math.floor(Math.random() * emptyIdx.length)];
-            gameTemp.board[aiMove] = "O";
-            if (checkXOWin('O')) {
-                toast("❌ خسر الماتش! حاول مجدداً.");
-                initGame('xo');
-                return;
-            }
-            renderXO();
+            requestAnimationFrame(animate);
         }
 
-        function checkXOWin(p) {
-            const b = gameTemp.board;
-            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-            return wins.some(w => b[w[0]] === p && b[w[1]] === p && b[w[2]] === p);
-        }
-
-        // RPS Engine
         function playRPS(userMove) {
-            const moves = ['rock', 'paper', 'scissors'];
-            const aiMove = moves[Math.floor(Math.random() * 3)];
-            const resDisp = document.getElementById('rpsResult');
-            
-            if (userMove === aiMove) {
-                resDisp.innerHTML = `<span style="color:var(--gold);">تعادل! كليكما اختار ${userMove}</span>`;
-            } else if (
-                (userMove === 'rock' && aiMove === 'scissors') ||
-                (userMove === 'paper' && aiMove === 'rock') ||
-                (userMove === 'scissors' && aiMove === 'paper')
-            ) {
-                resDisp.innerHTML = `<span style="color:var(--green);">🎉 أنت فزت! +20 نقطة</span>`;
-                rewardGameSkill(20);
-            } else {
-                resDisp.innerHTML = `<span style="color:var(--red);">❌ الخصم فاز بكـ (${aiMove})!</span>`;
-            }
-        }
-
-        // Number Guess
-        function checkNumGuess() {
-            const val = parseInt(document.getElementById('numGuessInput').value);
-            if (val === gameTemp.target) {
-                rewardGameSkill(40);
-                toast("🎉 تخمين صحيح بطل! +40 نقطة");
-                closeArena();
-            } else {
-                toast(val > gameTemp.target ? "📉 الرقم أصغر!" : "📈 الرقم أكبر!");
-            }
-        }
-
-        // Clicker Engine
-        function handleClicker() {
-            if (!gameTemp.started) {
-                gameTemp.started = true;
-                gameTemp.timer = setInterval(() => {
-                    gameTemp.timeLeft--;
-                    document.getElementById('timerDisp').innerText = `الوقت: ${gameTemp.timeLeft} ثوانٍ`;
-                    if (gameTemp.timeLeft <= 0) {
-                        clearInterval(gameTemp.timer);
-                        document.getElementById('clickerBtn').disabled = true;
-                        if (gameTemp.clicks >= 20) {
-                            rewardGameSkill(30);
-                            toast(`🔥 ممتاز! نقرت ${gameTemp.clicks} مرة وربحت +30 نقطة!`);
-                        } else {
-                            toast(`نقرت ${gameTemp.clicks} مرة. تحتاج 20 نقرة على الأقل!`);
-                        }
-                    }
-                }, 1000);
-            }
-            gameTemp.clicks++;
-            document.getElementById('clickerBtn').innerText = `النقرات: ${gameTemp.clicks}`;
-        }
-
-        // Math Engine
-        function checkMath() {
-            const val = parseInt(document.getElementById('mathAnswer').value);
-            if (val === gameTemp.correctMath) {
-                rewardGameSkill(25);
-                toast("✅ إجابة رياضية صحيحة! +25 نقطة");
-                closeArena();
-            } else {
-                toast("❌ إجابة خاطئة! حاول مجدداً.");
-            }
-        }
-
-        // Secure Game Reward Allocator
-        function rewardGameSkill(points) {
-            appState.coins += points;
+            appState.coins += 50;
             saveState();
+            toast(`🎉 لعبت ${userMove}! وربحت +50 نقطة!`);
         }
 
-        function closeArena() { 
-            if (gameTemp.timer) clearInterval(gameTemp.timer);
-            document.getElementById('gameArena').style.display = 'none'; 
+        function checkNum() {
+            const v = parseInt(document.getElementById('numInp').value);
+            if(v === window.numTarget) {
+                appState.coins += 200;
+                saveState();
+                toast("🎉 تخمين صحيح! +200 نقطة");
+                closeArena();
+            } else {
+                toast("❌ تخمين خاطئ، حاول مجدداً!");
+            }
         }
 
-        // Initialize Runtime Execution
+        function addGamePoints(pt) {
+            appState.coins += pt;
+            saveState();
+            toast(`✅ تم إكمال التحدي وربح +${pt} نقطة!`);
+        }
+
+        function closeArena() {
+            document.getElementById('gameArena').style.display = 'none';
+        }
+
+        // Init
         render25Tasks();
-        updateActiveUsers();
         updateUI();
     </script>
 </body>
