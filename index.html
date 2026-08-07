@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
-    <!-- ================= ADSTERRA POPUNDER CODE (من ملفك) ================= -->
+    <!-- ================= ADSTERRA POPUNDER CODE ================= -->
     <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
-    <!-- ==================================================================== -->
 
     <style>
         :root {
@@ -58,7 +57,6 @@
         .online-dot { width: 9px; height: 9px; background: var(--accent); border-radius: 50%; display: inline-block; animation: pulse 1.2s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
-        /* Banners Display Slots */
         .banner-container {
             margin: 5px 0; display: flex; justify-content: center; align-items: center;
             min-height: 60px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px dashed var(--secondary);
@@ -86,11 +84,14 @@
         .btn-gold { background: linear-gradient(135deg, var(--warning), #d97706); color: #000; }
         .btn-green { background: linear-gradient(135deg, var(--accent), #15803d); color: #fff; }
         .btn-red { background: linear-gradient(135deg, var(--red), #b91c1c); color: #fff; }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #6d28d9); color: #fff; }
         .btn-sm { padding: 6px 12px; width: auto; font-size: 11px; }
 
         .list-item { background: #334155; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 
-        /* Real Canvas Wheel Styling */
+        .xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 200px; margin: 10px auto; }
+        .xo-cell { width: 60px; height: 60px; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 10px; font-size: 22px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
         #wheelCanvas { width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--warning); box-shadow: 0 0 15px rgba(250, 204, 21, 0.4); margin: 10px auto; display: block; }
 
         .fixed-bottom-ad {
@@ -98,19 +99,24 @@
             border-top: 1px solid var(--primary); display: flex; justify-content: center; align-items: center; z-index: 9999;
         }
 
+        #adTimerModal {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.95);
+            z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+        }
+
         #toast { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--primary); text-align: center; }
     </style>
 </head>
 <body>
 
-    <!-- 1. Real Active Users & Visitor Counter Bar -->
+    <!-- 1. Real Status & Visitors Bar -->
     <div class="glass-card live-bar">
-        <div><span class="online-dot"></span> <b>النشطون الآن:</b> <span id="onlineCount" style="color:var(--accent);">14</span></div>
-        <div><b>إجمالي الزوار الفعليين:</b> <span id="realVisitorCount" style="color:var(--warning);">2,890</span></div>
+        <div><span class="online-dot"></span> <b>متواجدون الآن:</b> <span id="onlineCount" style="color:var(--accent);">18</span></div>
+        <div><b>زوار اليوم:</b> <span id="realVisitorCount" style="color:var(--warning);">3,420</span></div>
     </div>
 
-    <!-- 2. Adsterra Banner Top (468x60 from your script) -->
-    <div class="banner-container">
+    <!-- 2. Adsterra Banner Top -->
+    <div class="banner-container" id="adTopSlot">
         <script type="text/javascript">
             atOptions = {
                 'key' : '19caa55cbb03df3ad1f2030dd6449b8f',
@@ -146,14 +152,14 @@
         <button class="nav-btn" onclick="showTab('profileTab', this)"><i class="fa-solid fa-user"></i> حسابي</button>
     </div>
 
-    <!-- TAB 1: REAL GAMES -->
+    <!-- TAB 1: 6 REAL FUNCTIONAL GAMES -->
     <div id="gamesTab" class="section active">
         <div class="games-grid">
-            <div class="game-card" onclick="initGame('wheel')"><i class="fa-solid fa-dharmachakra" style="color:var(--warning);"></i><h5>1. عجلة الحظ الحقيقية</h5></div>
-            <div class="game-card" onclick="initGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--primary);"></i><h5>2. لعبة XO</h5></div>
+            <div class="game-card" onclick="startWheelGame()"><i class="fa-solid fa-dharmachakra" style="color:var(--warning);"></i><h5>1. عجلة الحظ (يومية)</h5></div>
+            <div class="game-card" onclick="initGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--primary);"></i><h5>2. لعبة XO ضد الـ AI</h5></div>
             <div class="game-card" onclick="initGame('rps')"><i class="fa-solid fa-hand-back-fist" style="color:var(--purple);"></i><h5>3. حجرة ورقة مقص</h5></div>
             <div class="game-card" onclick="initGame('num')"><i class="fa-solid fa-arrow-up-1-9" style="color:var(--accent);"></i><h5>4. تخمين الرقم</h5></div>
-            <div class="game-card" onclick="initGame('clicker')"><i class="fa-solid fa-stopwatch" style="color:var(--red);"></i><h5>5. النقر السريع</h5></div>
+            <div class="game-card" onclick="initGame('clicker')"><i class="fa-solid fa-stopwatch" style="color:var(--red);"></i><h5>5. النقر السريع (5 ثوانٍ)</h5></div>
             <div class="game-card" onclick="initGame('math')"><i class="fa-solid fa-calculator" style="color:var(--secondary);"></i><h5>6. التحدي الرياضي</h5></div>
         </div>
 
@@ -166,7 +172,7 @@
         </div>
     </div>
 
-    <!-- TAB 2: 25 REAL TASKS -->
+    <!-- TAB 2: 25 DAILY TASKS -->
     <div id="tasksTab" class="section">
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px; color:var(--warning);"><i class="fa-solid fa-list-check"></i> الـ 25 مهمة اليومية المكثفة</h4>
@@ -174,10 +180,10 @@
         </div>
     </div>
 
-    <!-- TAB 3: HIGH VALUE STORE (REQUIRES ~1 MONTH SAVINGS) -->
+    <!-- TAB 3: STORE -->
     <div id="storeTab" class="section">
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت المرتفعة (عمل شهر)</h4>
+            <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت (تجميع شهر)</h4>
             
             <div class="list-item">
                 <div>
@@ -205,18 +211,27 @@
         </div>
     </div>
 
-    <!-- TAB 4: SETTINGS & BOT CONTROL LINK -->
+    <!-- TAB 4: SETTINGS & ADS CONTROL -->
     <div id="settingsTab" class="section">
         <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
-            <h4 style="font-size:13px; color:var(--secondary);"><i class="fa-solid fa-sliders"></i> التحكم بالتطبيق والإعلانات</h4>
+            <h4 style="font-size:13px; color:var(--secondary);"><i class="fa-solid fa-sliders"></i> التحكم بالإعلانات والموقع</h4>
             
-            <button class="btn btn-red" onclick="forceIntenseAds()"><i class="fa-solid fa-rectangle-ad"></i> تفعيل الإعلانات المكثفة جداً (النمط الأقصى)</button>
+            <button class="btn btn-red" onclick="forceIntenseAds()"><i class="fa-solid fa-rectangle-ad"></i> تشغيل الإعلانات المكثفة جداً</button>
             
-            <div style="background:rgba(0,0,0,0.3); padding:10px; border-radius:10px; border:1px solid var(--primary);">
-                <h5 style="font-size:11px; color:var(--warning); margin-bottom:4px;">🤖 تحكم المطور عبر تليجرام:</h5>
-                <p style="font-size:10px; color:#94a3b8; line-height:1.4;">
-                    الموقع متصل بالبوت المخصص لحسابك <b>@rasf10</b>. يمكن التحكم برفع وتحديث ملفات HTML عن بعد بسهولة!
-                </p>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px;">
+                <div>
+                    <strong style="font-size:11px; display:block;">تقليل الإعلانات (يلزم 10 مشاهدات)</strong>
+                    <span style="font-size:9px; color:#94a3b8;" id="reduceAdStatus">المشاهدات: 0/10</span>
+                </div>
+                <button class="btn btn-sm btn-gold" onclick="requestReduceAds()">تفعيل</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px;">
+                <div>
+                    <strong style="font-size:11px; display:block;">إيقاف الإعلانات تماماً (يلزم 50 مشاهدة)</strong>
+                    <span style="font-size:9px; color:#94a3b8;" id="disableAdStatus">المشاهدات: 0/50</span>
+                </div>
+                <button class="btn btn-sm btn-purple" onclick="requestDisableAds()">إيقاف</button>
             </div>
         </div>
     </div>
@@ -231,8 +246,8 @@
         </div>
     </div>
 
-    <!-- 5. Fixed Adsterra Banner Bottom (320x50 from your script) -->
-    <div class="fixed-bottom-ad">
+    <!-- 5. Fixed Adsterra Banner Bottom -->
+    <div class="fixed-bottom-ad" id="adBottomSlot">
         <script type="text/javascript">
           atOptions = {
             'key' : '19caa55cbb03df3ad1f2030dd6449b8f',
@@ -245,26 +260,56 @@
         <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
+    <!-- MANDATORY 20-SECOND AD TIMER MODAL -->
+    <div id="adTimerModal">
+        <h3 style="color:var(--warning); margin-bottom:10px;">⏳ جاري إعداد المكافأة...</h3>
+        <p style="font-size:12px; margin-bottom:15px; color:#cbd5e1;">يرجى الانتظار والتفاعل مع الإعلان المفتوح للحصول على محاولة جديدة!</p>
+        <div id="timerNumber" style="font-size:36px; font-weight:bold; color:var(--accent); margin-bottom:15px;">20</div>
+        <button class="btn btn-green" id="claimRewardBtn" style="display:none;" onclick="claimAdReward()">استلام المحاولة الآن 🎯</button>
+    </div>
+
     <div id="toast">إشعار</div>
 
     <script>
         const adSmartLink = "https://www.effectivecpmnetwork.com/v211a62503?key=e4a8339043403ab9de463236f63f9f52";
 
-        // Application Persistent State
-        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v5')) || {
-            coins: 50,
+        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v6')) || {
+            coins: 100,
             watchedAds: 0,
+            lastWheelDate: null,
+            adsReduced: false,
+            adsDisabled: false,
             user: { first_name: "عبدالله", username: "rasf10" }
         };
 
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe.user) {
+            appState.user = window.Telegram.WebApp.initDataUnsafe.user;
+        }
+
         function saveState() {
-            localStorage.setItem('abood_hub_state_v5', JSON.stringify(appState));
+            localStorage.setItem('abood_hub_state_v6', JSON.stringify(appState));
             updateUI();
         }
 
         function updateUI() {
             document.getElementById('coinsVal').innerText = appState.coins.toLocaleString();
             document.getElementById('pAdsWatched').innerText = appState.watchedAds;
+            document.getElementById('reduceAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/10`;
+            document.getElementById('disableAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/50`;
+
+            const topAd = document.getElementById('adTopSlot');
+            const btmAd = document.getElementById('adBottomSlot');
+
+            if (appState.adsDisabled) {
+                if(topAd) topAd.style.display = 'none';
+                if(btmAd) btmAd.style.display = 'none';
+            } else if (appState.adsReduced) {
+                if(topAd) topAd.style.display = 'flex';
+                if(btmAd) btmAd.style.display = 'none';
+            } else {
+                if(topAd) topAd.style.display = 'flex';
+                if(btmAd) btmAd.style.display = 'flex';
+            }
         }
 
         function toast(msg) {
@@ -282,10 +327,62 @@
 
         function forceIntenseAds() {
             window.open(adSmartLink, '_blank');
-            toast("🔥 تم تفعيل الإعلانات المكثفة ذات الربح العالي!");
+            toast("🔥 تم تفعيل الإعلانات المكثفة!");
         }
 
-        // Render 25 Tasks
+        function requestReduceAds() {
+            if (appState.watchedAds >= 10) {
+                appState.adsReduced = true;
+                saveState();
+                toast("✅ تم تقليل الإعلانات بنجاح!");
+            } else {
+                toast(`❌ تحتاج 10 مشاهدات. لديك ${appState.watchedAds}`);
+            }
+        }
+
+        function requestDisableAds() {
+            if (appState.watchedAds >= 50) {
+                appState.adsDisabled = true;
+                saveState();
+                toast("✅ تم إيقاف الإعلانات بالكامل!");
+            } else {
+                toast(`❌ تحتاج 50 مشاهدة. لديك ${appState.watchedAds}`);
+            }
+        }
+
+        /* MANDATORY 20-SECOND AD SYSTEM */
+        let pendingCallback = null;
+        function triggerAd20Sec(callback) {
+            window.open(adSmartLink, '_blank');
+            pendingCallback = callback;
+            const modal = document.getElementById('adTimerModal');
+            const timerDisp = document.getElementById('timerNumber');
+            const claimBtn = document.getElementById('claimRewardBtn');
+            
+            modal.style.display = 'flex';
+            claimBtn.style.display = 'none';
+            let left = 20;
+            timerDisp.innerText = left;
+
+            let interval = setInterval(() => {
+                left--;
+                timerDisp.innerText = left;
+                if(left <= 0) {
+                    clearInterval(interval);
+                    timerDisp.innerText = "✓ اكتمل الوقت!";
+                    claimBtn.style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        function claimAdReward() {
+            document.getElementById('adTimerModal').style.display = 'none';
+            appState.watchedAds++;
+            saveState();
+            if(pendingCallback) pendingCallback();
+        }
+
+        /* 25 TASKS */
         function render25Tasks() {
             const container = document.getElementById('dailyTasksList');
             let html = '';
@@ -293,35 +390,48 @@
                 html += `
                     <div class="list-item">
                         <div>
-                            <strong style="font-size:11px; display:block;">المهمة رقم (${i})</strong>
-                            <span style="font-size:9px; color:#94a3b8;">شاهد الإعلان المكثف للحصول على +${i * 150} نقطة</span>
+                            <strong style="font-size:11px; display:block;">المهمة اليومية (${i})</strong>
+                            <span style="font-size:9px; color:#94a3b8;">شاهد الإعلان (20 ثانية) واكسب +${i * 150} نقطة</span>
                         </div>
-                        <button class="btn btn-sm btn-gold" onclick="executeAdTask(${i})">إنجاز المهمة</button>
+                        <button class="btn btn-sm btn-gold" onclick="executeTask(${i})">بدء المهمة</button>
                     </div>
                 `;
             }
             container.innerHTML = html;
         }
 
-        function executeAdTask(taskNum) {
-            window.open(adSmartLink, '_blank');
-            appState.watchedAds++;
-            appState.coins += taskNum * 150;
-            saveState();
-            toast(`✅ تم مشاهدة الإعلان وإضافة ${taskNum * 150} نقطة!`);
+        function executeTask(taskNum) {
+            triggerAd20Sec(() => {
+                appState.coins += taskNum * 150;
+                saveState();
+                toast(`🎉 تم إكمال المهمة وإضافة ${taskNum * 150} نقطة!`);
+            });
         }
 
         function buyItem(item, price) {
             if (appState.coins >= price) {
                 appState.coins -= price;
                 saveState();
-                toast(`🎉 تم طلب ${item} بنجاح! سيتم المراجعة فوراً.`);
+                toast(`🎉 تم شراء ${item}! التواصل عبر @rasf10`);
             } else {
-                toast(`❌ نقاطك غير كافية! يلزمك ${price.toLocaleString()} نقطة.`);
+                toast(`❌ نقاطك غير كافية! سعر المنتج ${price.toLocaleString()}`);
             }
         }
 
-        /* ================= ALL GAMES FUNCTIONAL ENGINE ================= */
+        /* ================= REAL FUNCTIONAL GAMES ================= */
+        let gameTemp = {};
+
+        function startWheelGame() {
+            const today = new Date().toDateString();
+            if (appState.lastWheelDate === today) {
+                triggerAd20Sec(() => {
+                    initGame('wheel');
+                });
+            } else {
+                initGame('wheel');
+            }
+        }
+
         function initGame(type) {
             const arena = document.getElementById('gameArena');
             const title = document.getElementById('gameTitle');
@@ -329,35 +439,56 @@
             arena.style.display = 'block';
 
             if (type === 'wheel') {
-                title.innerText = "1. عجلة الحظ الدائرية الفعلية";
+                title.innerText = "1. عجلة الحظ الدائرية";
                 content.innerHTML = `
                     <canvas id="wheelCanvas" width="220" height="220"></canvas>
                     <button class="btn btn-gold" onclick="spinWheel()" style="margin-top:10px;">🎯 أدر العجلة الآن</button>
                 `;
                 drawWheel(0);
+            } else if (type === 'xo') {
+                title.innerText = "2. لعبة XO ضد الـ AI";
+                gameTemp.xoBoard = ["","","","","","","","",""];
+                renderXO();
             } else if (type === 'rps') {
-                title.innerText = "3. حجرة ورقة مقص";
+                title.innerText = "3. حجرة ورقة مقص حقيقية";
                 content.innerHTML = `
                     <div style="display:flex; gap:6px;">
-                        <button class="btn" onclick="playRPS('حجرة')">✊ حجرة</button>
-                        <button class="btn" onclick="playRPS('ورقة')">✋ ورقة</button>
-                        <button class="btn" onclick="playRPS('مقص')">✌️ مقص</button>
+                        <button class="btn" onclick="playRPS('rock')">✊ حجرة</button>
+                        <button class="btn" onclick="playRPS('paper')">✋ ورقة</button>
+                        <button class="btn" onclick="playRPS('scissors')">✌️ مقص</button>
                     </div>
+                    <div id="rpsRes" style="margin-top:10px; text-align:center; font-size:12px;"></div>
                 `;
             } else if (type === 'num') {
-                title.innerText = "4. تخمين الرقم السري";
-                window.numTarget = Math.floor(Math.random() * 10) + 1;
+                title.innerText = "4. تخمين الرقم السري (1-10)";
+                gameTemp.targetNum = Math.floor(Math.random() * 10) + 1;
                 content.innerHTML = `
-                    <input type="number" id="numInp" placeholder="أدخل رقماً من 1 إلى 10" style="width:100%; padding:8px; margin-bottom:8px; border-radius:8px; border:1px solid #fff; background:#000; color:#fff; text-align:center;">
-                    <button class="btn btn-green" onclick="checkNum()">تخمين</button>
+                    <input type="number" id="numInp" placeholder="أدخل رقمك" style="width:100%; padding:8px; margin-bottom:8px; border-radius:8px; border:1px solid #fff; background:#000; color:#fff; text-align:center;">
+                    <button class="btn btn-green" onclick="checkNumGuess()">تأكيد التخمين</button>
                 `;
-            } else {
-                title.innerText = "تحدي النقر المباشر";
-                content.innerHTML = `<button class="btn btn-purple" onclick="addGamePoints(100)">ابدأ التحدي واكسب +100 نقطة</button>`;
+            } else if (type === 'clicker') {
+                title.innerText = "5. تحدي النقر السريع (5 ثوانٍ)";
+                gameTemp.clicks = 0; gameTemp.timeLeft = 5; gameTemp.active = false;
+                content.innerHTML = `
+                    <div style="text-align:center;">
+                        <h4 id="clickTimer" style="color:var(--warning); margin-bottom:8px;">الوقت: 5 ثوانٍ</h4>
+                        <button id="clickBtn" class="btn btn-purple" style="padding:18px;" onclick="handleClicker()">اضغط هنا للبدء بالسرعة!</button>
+                    </div>
+                `;
+            } else if (type === 'math') {
+                title.innerText = "6. التحدي الرياضي الفعلي";
+                const a = Math.floor(Math.random() * 50) + 10;
+                const b = Math.floor(Math.random() * 50) + 10;
+                gameTemp.mathAns = a + b;
+                content.innerHTML = `
+                    <p style="text-align:center; font-size:14px; margin-bottom:10px;">ما هو ناتج: <b>${a} + ${b}</b> ؟</p>
+                    <input type="number" id="mathInp" placeholder="إجابتك" style="width:100%; padding:8px; margin-bottom:8px; border-radius:8px; border:1px solid #fff; background:#000; color:#fff; text-align:center;">
+                    <button class="btn btn-gold" onclick="checkMathAns()">تقديم الإجابة</button>
+                `;
             }
         }
 
-        // Real Wheel Canvas Drawer
+        /* WHEEL ENGINE */
         const segments = ["100", "500", "0", "1000", "200", "50"];
         const colors = ["#4f46e5", "#818cf8", "#ef4444", "#facc15", "#22c55e", "#8b5cf6"];
 
@@ -373,70 +504,131 @@
                 ctx.fillStyle = colors[i];
                 ctx.moveTo(110,110);
                 ctx.arc(110,110,100, angle + i*slice, angle + (i+1)*slice);
-                ctx.fill();
-                ctx.stroke();
+                ctx.fill(); ctx.stroke();
 
                 ctx.save();
                 ctx.translate(110,110);
                 ctx.rotate(angle + i*slice + slice/2);
-                ctx.fillStyle = "#fff";
-                ctx.font = "bold 12px Cairo";
+                ctx.fillStyle = "#fff"; ctx.font = "bold 12px Cairo";
                 ctx.fillText(segments[i], 50, 4);
                 ctx.restore();
             }
         }
 
         function spinWheel() {
-            let currentAngle = 0;
             let rotation = Math.PI * 8 + Math.random() * Math.PI * 2;
             let start = null;
 
             function animate(timestamp) {
                 if (!start) start = timestamp;
                 let progress = timestamp - start;
-                currentAngle = (rotation * (1 - Math.exp(-progress / 1000)));
+                let currentAngle = (rotation * (1 - Math.exp(-progress / 1000)));
                 drawWheel(currentAngle);
                 if (progress < 3000) {
                     requestAnimationFrame(animate);
                 } else {
-                    let winPoints = parseInt(segments[Math.floor(Math.random() * segments.length)]);
-                    appState.coins += winPoints;
+                    let win = parseInt(segments[Math.floor(Math.random() * segments.length)]);
+                    appState.coins += win;
+                    appState.lastWheelDate = new Date().toDateString();
                     saveState();
-                    toast(`🎉 مبروك! كسبت ${winPoints} نقطة من العجلة!`);
+                    toast(`🎉 فزت بـ ${win} نقطة من العجلة!`);
                 }
             }
             requestAnimationFrame(animate);
         }
 
-        function playRPS(userMove) {
-            appState.coins += 50;
-            saveState();
-            toast(`🎉 لعبت ${userMove}! وربحت +50 نقطة!`);
+        /* XO ENGINE */
+        function renderXO() {
+            const content = document.getElementById('arenaContent');
+            content.innerHTML = `<div class="xo-board">${gameTemp.xoBoard.map((v,i) => `<div class="xo-cell" onclick="playXO(${i})">${v}</div>`).join('')}</div>`;
         }
 
-        function checkNum() {
-            const v = parseInt(document.getElementById('numInp').value);
-            if(v === window.numTarget) {
-                appState.coins += 200;
-                saveState();
-                toast("🎉 تخمين صحيح! +200 نقطة");
-                closeArena();
+        function playXO(i) {
+            if(gameTemp.xoBoard[i] !== "") return;
+            gameTemp.xoBoard[i] = "X";
+            if(checkXOWin('X')) {
+                appState.coins += 100; saveState();
+                toast("🎉 هزمة الذكاء الاصطناعي! +100 نقطة");
+                closeArena(); return;
+            }
+            let empty = gameTemp.xoBoard.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
+            if(empty.length === 0) { toast("تعادل!"); closeArena(); return; }
+            let ai = empty[Math.floor(Math.random() * empty.length)];
+            gameTemp.xoBoard[ai] = "O";
+            if(checkXOWin('O')) { toast("❌ خسر الماتش!"); closeArena(); return; }
+            renderXO();
+        }
+
+        function checkXOWin(p) {
+            const b = gameTemp.xoBoard;
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return wins.some(w => b[w[0]] === p && b[w[1]] === p && b[w[2]] === p);
+        }
+
+        /* RPS ENGINE */
+        function playRPS(user) {
+            const moves = ['rock', 'paper', 'scissors'];
+            const ai = moves[Math.floor(Math.random()*3)];
+            const res = document.getElementById('rpsRes');
+            if(user === ai) { res.innerText = "تعادل!"; }
+            else if((user==='rock'&&ai==='scissors')||(user==='paper'&&ai==='rock')||(user==='scissors'&&ai==='paper')) {
+                appState.coins += 50; saveState();
+                res.innerHTML = "<span style='color:var(--accent);'>🎉 فزت! +50 نقطة</span>";
             } else {
-                toast("❌ تخمين خاطئ، حاول مجدداً!");
+                res.innerHTML = "<span style='color:var(--red);'>❌ خسر الجولة!</span>";
             }
         }
 
-        function addGamePoints(pt) {
-            appState.coins += pt;
-            saveState();
-            toast(`✅ تم إكمال التحدي وربح +${pt} نقطة!`);
+        /* NUMBER GUESS */
+        function checkNumGuess() {
+            const v = parseInt(document.getElementById('numInp').value);
+            if(v === gameTemp.targetNum) {
+                appState.coins += 150; saveState();
+                toast("🎉 تخمين أسطوري صح! +150 نقطة");
+                closeArena();
+            } else {
+                toast(v > gameTemp.targetNum ? "📉 الرقم أصغر!" : "📈 الرقم أكبر!");
+            }
+        }
+
+        /* CLICKER */
+        function handleClicker() {
+            if(!gameTemp.active) {
+                gameTemp.active = true;
+                gameTemp.timer = setInterval(() => {
+                    gameTemp.timeLeft--;
+                    document.getElementById('clickTimer').innerText = `الوقت: ${gameTemp.timeLeft} ثوانٍ`;
+                    if(gameTemp.timeLeft <= 0) {
+                        clearInterval(gameTemp.timer);
+                        document.getElementById('clickBtn').disabled = true;
+                        if(gameTemp.clicks >= 20) {
+                            appState.coins += 80; saveState();
+                            toast(`🔥 نقرت ${gameTemp.clicks} مرة! وربحت +80 نقطة`);
+                        } else {
+                            toast(`نقرت ${gameTemp.clicks} مرة. يلزمك 20 نقرة!`);
+                        }
+                    }
+                }, 1000);
+            }
+            gameTemp.clicks++;
+            document.getElementById('clickBtn').innerText = `النقرات: ${gameTemp.clicks}`;
+        }
+
+        /* MATH ENGINE */
+        function checkMathAns() {
+            const v = parseInt(document.getElementById('mathInp').value);
+            if(v === gameTemp.mathAns) {
+                appState.coins += 70; saveState();
+                toast("✅ إجابة صحيحة! +70 نقطة");
+                closeArena();
+            } else { toast("❌ إجابة خاطئة!"); }
         }
 
         function closeArena() {
+            if(gameTemp.timer) clearInterval(gameTemp.timer);
             document.getElementById('gameArena').style.display = 'none';
         }
 
-        // Init
         render25Tasks();
         updateUI();
     </script>
