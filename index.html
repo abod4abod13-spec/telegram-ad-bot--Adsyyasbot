@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Adsyyas Ultimate Gaming Hub & Store</title>
-    
+    <title>Adsyyas Pro Hub - Ultimate Experience</title>
+
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Adsgram SDK -->
@@ -13,118 +13,147 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- شفرات الشبكات الإعلانية المنبثقة (Popunder) -->
-    <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
 
     <style>
         :root {
-            --bg: #0b0f19;
-            --card: #151d30;
+            --bg: #090d16;
+            --card-bg: rgba(21, 29, 48, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
             --accent: #0088cc;
             --green: #10b981;
             --gold: #f59e0b;
             --red: #ef4444;
             --purple: #8b5cf6;
-            --text: #f8fafc;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); padding: 10px; min-height: 100vh; display: flex; flex-direction: column; gap: 10px; padding-bottom: 70px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            padding: 12px; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            padding-bottom: 30px; 
+        }
 
-        /* Security Gate Overlay */
-        #securityOverlay {
+        /* Gate Modal (Cloudflare Security) */
+        #securityModal {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(11, 15, 25, 0.98); backdrop-filter: blur(10px); z-index: 99999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+            background: rgba(9, 13, 22, 0.96); backdrop-filter: blur(12px); z-index: 99999;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
         }
         .gate-card {
-            background: var(--card); border: 1px solid #1e293b; padding: 20px; border-radius: 20px;
-            width: 100%; max-width: 350px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+            background: rgba(21, 29, 48, 0.9); border: 1px solid var(--accent); padding: 24px; border-radius: 20px;
+            width: 100%; max-width: 360px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.2);
         }
 
-        /* Top Banner Ad Container */
-        .ad-banner-top {
-            background: var(--card); border-radius: 12px; padding: 6px; border: 1px solid #1e293b;
+        /* Top Source Detector Bar */
+        .source-bar {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border);
+            padding: 6px 12px; border-radius: 12px; font-size: 11px; color: var(--text-sub);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .source-badge { background: rgba(0, 136, 204, 0.2); color: var(--accent); padding: 2px 8px; border-radius: 8px; font-weight: bold; }
+
+        /* Lite Ads Container (Controlled) */
+        #liteAdsContainer {
+            background: var(--card-bg); border-radius: 14px; padding: 6px; border: 1px solid var(--card-border);
             display: flex; justify-content: center; align-items: center; min-height: 55px;
         }
 
         /* Header & Profile */
-        .header { background: var(--card); padding: 12px 14px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #1e293b; }
-        .profile { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 42px; height: 42px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; border: 2px solid var(--purple); }
+        .header { 
+            background: var(--card-bg); backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px; 
+            display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--card-border); 
+        }
+        .profile { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar { width: 42px; height: 42px; background: linear-gradient(135deg, var(--accent), var(--purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; border: 2px solid rgba(255,255,255,0.2); }
         .coins-badge { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; display: flex; align-items: center; gap: 6px; }
 
         /* Navigation Bar */
-        .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: var(--card); padding: 6px; border-radius: 14px; }
-        .nav-btn { padding: 8px 2px; border: none; background: transparent; color: #64748b; border-radius: 10px; font-weight: bold; font-size: 10px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .nav-btn.active { background: var(--accent); color: #fff; }
+        .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: var(--card-bg); padding: 6px; border-radius: 16px; border: 1px solid var(--card-border); }
+        .nav-btn { padding: 10px 2px; border: none; background: transparent; color: var(--text-sub); border-radius: 12px; font-weight: bold; font-size: 11px; cursor: pointer; transition: 0.25s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .nav-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(0, 136, 204, 0.4); }
 
-        /* Sections */
-        .section { display: none; flex-direction: column; gap: 10px; }
+        /* Sections Structure */
+        .section { display: none; flex-direction: column; gap: 12px; }
         .section.active { display: flex; }
-        .card { background: var(--card); padding: 14px; border-radius: 16px; border: 1px solid #1e293b; }
-        .card-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+        .card { background: var(--card-bg); backdrop-filter: blur(10px); padding: 16px; border-radius: 18px; border: 1px solid var(--card-border); }
+        .card-title { font-size: 14px; font-weight: bold; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
 
-        /* Games Grid (10 Games) */
-        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .game-card { background: #0b0f19; padding: 12px 10px; border-radius: 12px; border: 1px solid #1e293b; text-align: center; cursor: pointer; transition: 0.2s; }
-        .game-card:active { transform: scale(0.97); }
-        .game-card i { font-size: 24px; margin-bottom: 6px; display: block; }
+        /* Games Grid */
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .game-card { background: rgba(0, 0, 0, 0.25); padding: 14px 10px; border-radius: 14px; border: 1px solid var(--card-border); text-align: center; cursor: pointer; transition: 0.2s; }
+        .game-card:active { transform: scale(0.96); }
+        .game-card i { font-size: 26px; margin-bottom: 6px; display: block; }
         .game-card h5 { font-size: 12px; }
 
-        /* Store Grid (15 Items) */
-        .store-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 8px; }
-        .store-item { background: #0b0f19; padding: 10px 12px; border-radius: 12px; border: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; }
-        .store-info { display: flex; align-items: center; gap: 10px; }
-        .store-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(0,136,204,0.2); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        /* Tasks & Store List */
+        .task-item { background: rgba(0, 0, 0, 0.25); padding: 12px; border-radius: 14px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .task-info { display: flex; flex-direction: column; gap: 2px; }
 
-        /* Game Board Elements */
-        .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 220px; margin: 10px auto; }
-        .cell { width: 65px; height: 65px; background: #0b0f19; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border: 2px solid #1e293b; cursor: pointer; }
+        /* Toggle Switch UI */
+        .toggle-container { display: flex; align-items: center; justify-content: space-between; padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 12px; }
+        .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .3s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--green); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        input:disabled + .slider { opacity: 0.4; cursor: not-allowed; }
 
         /* Buttons & Utility */
-        .btn { width: 100%; padding: 10px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn { width: 100%; padding: 11px; border: none; border-radius: 12px; background: var(--accent); color: #fff; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+        .btn:active { transform: scale(0.98); }
         .btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .btn-gold { background: var(--gold); color: #000; }
         .btn-green { background: var(--green); color: #fff; }
         .btn-purple { background: var(--purple); color: #fff; }
-        .btn-sm { padding: 6px 12px; width: auto; font-size: 11px; }
+        .btn-sm { padding: 6px 12px; width: auto; font-size: 11px; border-radius: 8px; }
 
-        /* Fixed Bottom Ad */
-        .fixed-bottom-ad { position: fixed; bottom: 0; left: 0; width: 100%; height: 50px; background: #0b0f19; border-top: 1px solid var(--accent); display: flex; justify-content: center; align-items: center; z-index: 9999; }
-
-        #toast { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--accent); text-align: center; }
+        #toast { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(8px); color: #fff; padding: 10px 18px; border-radius: 25px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--accent); text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
     </style>
 </head>
 <body>
 
-    <!-- Cloudflare Security Gate -->
-    <div id="securityOverlay">
+    <!-- Cloudflare Security Gate Modal -->
+    <div id="securityModal">
         <div class="gate-card">
-            <i class="fa-solid fa-shield-halved" style="font-size: 36px; color: var(--accent);"></i>
+            <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: var(--accent);"></i>
             <h3>فحص الحماية الفوري</h3>
-            <p style="font-size: 11px; color: #94a3b8;">جاري التحقق للتأكد من أنك إنسان وليست برنامجاً ضاراً...</p>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEIAnP1OEIX1p" data-callback="onTurnstileSuccess" data-theme="dark"></div>
-            <span id="gateStatus" style="font-size: 11px; color: var(--gold);">⚡ جاري الفحص...</span>
+            <p style="font-size: 11px; color: var(--text-sub);">يرجى اجتياز الفحص السريع للتأكد من أمان اتصالك...</p>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEIAnP1OEIX1p" data-callback="onGateVerified" data-theme="dark"></div>
+            <span style="font-size: 10px; color: var(--gold);">⚡ جاري التحقق من أمان المتصفح...</span>
         </div>
     </div>
 
-    <!-- Top Inline Banner Ad -->
-    <div class="ad-banner-top">
+    <!-- Top Source Detector -->
+    <div class="source-bar">
+        <span>المصدر الحالي: <strong id="sourcePlatform">جاري الفحص...</strong></span>
+        <span class="source-badge" id="sourceDevice">دخول موثق</span>
+    </div>
+
+    <!-- Controlled Lite Ad Banner -->
+    <div id="liteAdsContainer">
         <script type="text/javascript">
             atOptions = { 'key' : '19caa55cbb03df3ad1f2030dd6449b8f', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
         </script>
         <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
-    <!-- Profile Header -->
+    <!-- User Header -->
     <div class="header">
         <div class="profile" onclick="showTab('profileTab')">
             <div class="avatar" id="uAvatar">A</div>
             <div>
                 <h4 id="uName" style="font-size: 13px;">عبدالله</h4>
-                <span id="uHandle" style="font-size: 10px; color: #64748b;">@rasf10</span>
+                <span id="uHandle" style="font-size: 10px; color: var(--text-sub);">@rasf10</span>
             </div>
         </div>
         <div class="coins-badge">
@@ -132,16 +161,16 @@
         </div>
     </div>
 
-    <!-- Navigation -->
+    <!-- Navigation Tabs -->
     <div class="nav-bar">
         <button class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
-        <button class="nav-btn" onclick="showTab('storeTab', this)"><i class="fa-solid fa-store"></i> المتجر</button>
-        <button class="nav-btn" onclick="showTab('adsTab', this)"><i class="fa-solid fa-gift"></i> المكافآت</button>
+        <button class="nav-btn" onclick="showTab('tasksTab', this)"><i class="fa-solid fa-list-check"></i> المهام</button>
+        <button class="nav-btn" onclick="showTab('settingsTab', this)"><i class="fa-solid fa-sliders"></i> الإعدادات</button>
         <button class="nav-btn" onclick="showTab('profileTab', this)"><i class="fa-solid fa-user"></i> حسابي</button>
-        <button class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-shield"></i> السجلات</button>
+        <button class="nav-btn" onclick="showTab('historyTab', this)"><i class="fa-solid fa-clock-rotate-left"></i> السجلات</button>
     </div>
 
-    <!-- TAB 1: GAMES (10 Games) -->
+    <!-- TAB 1: GAMES -->
     <div id="gamesTab" class="section active">
         <div class="games-grid">
             <div class="game-card" onclick="openGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--accent);"></i><h5>1. لعبة XO</h5></div>
@@ -162,86 +191,154 @@
         </div>
     </div>
 
-    <!-- TAB 2: STORE (15 Items) -->
-    <div id="storeTab" class="section">
+    <!-- TAB 2: TASKS & ADS REWARDS -->
+    <div id="tasksTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-shop" style="color:var(--gold);"></i> متجر العناصر والخدمات (15 عنصر)</div>
-            <div class="store-grid" id="storeContainer"></div>
+            <div class="card-title"><i class="fa-solid fa-list-check" style="color: var(--gold);"></i> قائمة المهام الإعلانية والمكافآت</div>
+            
+            <div class="task-item">
+                <div class="task-info">
+                    <strong style="font-size:12px;">شاهد 10 إعلانات</strong>
+                    <span style="font-size:10px; color:var(--text-sub);">المكافأة: 1000 نقطة فورية</span>
+                </div>
+                <button class="btn btn-sm btn-gold" onclick="watchTaskAd(10)">مشاهدة (+1000)</button>
+            </div>
+
+            <div class="task-item">
+                <div class="task-info">
+                    <strong style="font-size:12px;">شاهد 20 إعلاناً (مهمة فتح الإعدادات)</strong>
+                    <span style="font-size:10px; color:var(--text-sub);">تفتح لك ميزة إيقاف الإعلانات بالكامل</span>
+                </div>
+                <button class="btn btn-sm btn-purple" onclick="watchTaskAd(20)">إكمال المهمة</button>
+            </div>
+
+            <div style="margin-top: 10px; font-size: 11px; text-align: center; color: var(--gold);">
+                إجمالي الإعلانات المشاهدة حالياً: <b id="adCountDisplay">0</b> / 20
+            </div>
         </div>
     </div>
 
-    <!-- TAB 3: ADS & REWARDS -->
-    <div id="adsTab" class="section">
+    <!-- TAB 3: SETTINGS (AD CONTROL) -->
+    <div id="settingsTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-video" style="color: var(--gold);"></i> مركز الإعلانات والمكافآت المباشرة</div>
-            <p style="font-size: 11px; color: #94a3b8; margin-bottom: 10px;">شاهد الإعلانات الرسمية للحصول على +50 نقطة فورية:</p>
-            <button class="btn btn-gold" id="adBtn" onclick="triggerRealAd()"><i class="fa-solid fa-play"></i> مشاهدة إعلان موثق (+50 نقطة)</button>
+            <div class="card-title"><i class="fa-solid fa-sliders" style="color: var(--accent);"></i> إعدادات التحكم بالإعلانات والمظهر</div>
+            
+            <div class="toggle-container">
+                <div>
+                    <div style="font-size:12px; font-weight:bold;">إظهار الإعلانات الخفيفة</div>
+                    <div style="font-size:10px; color:var(--text-sub);" id="adToggleHint">مقفول: يتطلب مشاهدة 20 إعلاناً لإطفائه</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="adToggleBtn" disabled onchange="toggleAdsState(this.checked)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div style="margin-top:12px; font-size:11px; color:var(--text-sub); line-height:1.5;">
+                * عندما تقوم بإكمال مهمة مشاهدة 20 إعلاناً، يتفعل هذا المفتاح ويمكنك طفي الإعلانات في أي وقت بضغطة زر واحدة.
+            </div>
         </div>
     </div>
 
-    <!-- TAB 4: PROFILE & ACCOUNT DETAILS -->
+    <!-- TAB 4: PROFILE -->
     <div id="profileTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-id-card" style="color: var(--accent);"></i> تفاصيل الحساب الكاملة</div>
+            <div class="card-title"><i class="fa-solid fa-id-card" style="color: var(--accent);"></i> بيانات المستخدم الحالية</div>
             <div style="font-size: 12px; display: flex; flex-direction: column; gap: 8px;">
                 <div><b>الاسم:</b> <span id="pName">عبدالله</span></div>
                 <div><b>المعرف (Username):</b> <span id="pHandle">@rasf10</span></div>
-                <div><b>معرف الحساب (ID):</b> <span id="pId">5752555282</span></div>
-                <div><b>تاريخ الانضمام:</b> <span id="pDate">2026-07-01</span></div>
-                <div><b>السيرة الذاتية (Bio):</b> <span id="pBio">مطور ومصمم مشاريع تليجرام وألعاب الـ Mini App 🚀</span></div>
-                <div><b>عدد الإحالات:</b> <span id="pInvites">0 شخص</span></div>
+                <div><b>الـ ID:</b> <span id="pId">5752555282</span></div>
+                <div><b>مصدر الجلسة:</b> <span id="pSource">تحديد...</span></div>
+                <div><b>حالة مفتاح الإعلانات:</b> <span id="pAdStatus">مفعل</span></div>
             </div>
         </div>
     </div>
 
-    <!-- TAB 5: LOGS -->
+    <!-- TAB 5: HISTORY & LOGS -->
     <div id="historyTab" class="section">
         <div class="card">
-            <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--gold);"></i> سجل العمليات</div>
-            <div id="logsList" style="display:flex; flex-direction:column; gap:6px; font-size:10px; max-height:180px; overflow-y:auto;">
-                <p style="color:#64748b;">لا توجد سجلات حالياً.</p>
+            <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--gold);"></i> سجل النشاط الحافظ (الذاكرة)</div>
+            <div id="logsList" style="display:flex; flex-direction:column; gap:6px; font-size:10px; max-height:200px; overflow-y:auto;">
+                <p style="color:var(--text-sub);">لا توجد سجلات بعد.</p>
             </div>
         </div>
-    </div>
-
-    <!-- Fixed Bottom Ad Banner -->
-    <div class="fixed-bottom-ad">
-        <script type="text/javascript">
-            atOptions = { 'key' : '19caa55cbb03df3ad1f2030dd6449b8f', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-        </script>
-        <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
     <div id="toast">إشعار</div>
 
     <script>
         const tg = window.Telegram ? window.Telegram.WebApp : null;
-        let user = { id: 5752555282, first_name: "عبدالله", username: "rasf10" };
-        let coins = parseInt(localStorage.getItem('app_coins')) || 250;
-        let logs = JSON.parse(localStorage.getItem('app_logs')) || [];
+        
+        // App State Management (Full Precision Persistence)
+        let appState = JSON.parse(localStorage.getItem('app_user_state')) || {
+            user: { id: 5752555282, first_name: "عبدالله", username: "rasf10" },
+            coins: 250,
+            watchedAds: 0,
+            adsUnlocked: false,
+            adsEnabled: true,
+            logs: []
+        };
 
-        if (tg) {
-            tg.expand();
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                user = tg.initDataUnsafe.user;
+        // Source & Platform Detection
+        function detectSource() {
+            const isTg = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+            if (isTg) {
+                appState.user = tg.initDataUnsafe.user;
+                document.getElementById('sourcePlatform').innerText = "Telegram Mini App";
+                document.getElementById('pSource').innerText = "تطبيق تليجرام المباشر";
+            } else {
+                document.getElementById('sourcePlatform').innerText = "متصفح خارجي (Web)";
+                document.getElementById('pSource').innerText = "متصفح شبكة خارجي";
             }
+            document.getElementById('sourceDevice').innerText = navigator.userAgent.includes('Mobile') ? "جوال" : "كمبيوتر";
         }
 
-        // Initialize User Info
-        document.getElementById('uName').innerText = user.first_name || "عبدالله";
-        document.getElementById('uHandle').innerText = user.username ? `@${user.username}` : "@rasf10";
-        document.getElementById('uAvatar').innerText = (user.first_name || "A").charAt(0);
-        document.getElementById('coinsVal').innerText = coins;
+        function saveState() {
+            localStorage.setItem('app_user_state', JSON.stringify(appState));
+            updateUI();
+        }
 
-        document.getElementById('pName').innerText = user.first_name || "عبدالله";
-        document.getElementById('pHandle').innerText = user.username ? `@${user.username}` : "@rasf10";
-        document.getElementById('pId').innerText = user.id || "5752555282";
+        function updateUI() {
+            document.getElementById('uName').innerText = appState.user.first_name || "عبدالله";
+            document.getElementById('uHandle').innerText = appState.user.username ? `@${appState.user.username}` : "@rasf10";
+            document.getElementById('uAvatar').innerText = (appState.user.first_name || "A").charAt(0);
+            document.getElementById('coinsVal').innerText = appState.coins;
+            
+            document.getElementById('pName').innerText = appState.user.first_name || "عبدالله";
+            document.getElementById('pHandle').innerText = appState.user.username ? `@${appState.user.username}` : "@rasf10";
+            document.getElementById('pId').innerText = appState.user.id || "5752555282";
 
-        function onTurnstileSuccess() {
-            const overlay = document.getElementById('securityOverlay');
-            overlay.style.opacity = '0';
-            setTimeout(() => overlay.style.display = 'none', 300);
-            addLog("تم اجتياز فحص كابتشا Cloudflare", "الأمان");
+            document.getElementById('adCountDisplay').innerText = appState.watchedAds;
+
+            // Ad Toggle Switch State
+            const toggleBtn = document.getElementById('adToggleBtn');
+            const hint = document.getElementById('adToggleHint');
+            
+            if (appState.adsUnlocked) {
+                toggleBtn.disabled = false;
+                toggleBtn.checked = appState.adsEnabled;
+                hint.innerText = "مفتوح: يمكنك طفي أو تشغيل الإعلانات بضغطة زر";
+                hint.style.color = "var(--green)";
+            } else {
+                toggleBtn.disabled = true;
+                toggleBtn.checked = true;
+                hint.innerText = "مقفول: أكمل مهمة مشاهدة 20 إعلاناً لإلغاء القفل";
+            }
+
+            document.getElementById('pAdStatus').innerText = appState.adsEnabled ? "مفعلة" : "معطلة بالكامل";
+            
+            // Lite Ad Container Control
+            const adContainer = document.getElementById('liteAdsContainer');
+            adContainer.style.display = appState.adsEnabled ? "flex" : "none";
+
+            renderLogs();
+        }
+
+        function onGateVerified() {
+            const modal = document.getElementById('securityModal');
+            modal.style.opacity = '0';
+            setTimeout(() => modal.style.display = 'none', 300);
+            addLog("تم فحص الأمان بنجاح بـ Cloudflare", "الأمان");
         }
 
         function toast(msg) {
@@ -250,22 +347,53 @@
             setTimeout(() => t.style.display = 'none', 2500);
         }
 
-        function updateCoins(val) {
-            coins += val;
-            localStorage.setItem('app_coins', coins);
-            document.getElementById('coinsVal').innerText = coins;
-        }
-
         function addLog(msg, cat) {
-            logs.unshift(`[${new Date().toLocaleTimeString()}] [${cat}] ${msg}`);
-            if(logs.length > 25) logs.pop();
-            localStorage.setItem('app_logs', JSON.stringify(logs));
-            renderLogs();
+            appState.logs.unshift(`[${new Date().toLocaleTimeString()}] [${cat}] ${msg}`);
+            if(appState.logs.length > 30) appState.logs.pop();
+            saveState();
         }
 
         function renderLogs() {
             const l = document.getElementById('logsList');
-            if(logs.length > 0) l.innerHTML = logs.map(x => `<div style="padding:4px; background:#0b0f19; border-radius:4px; border:1px solid #1e293b;">${x}</div>`).join('');
+            if(appState.logs && appState.logs.length > 0) {
+                l.innerHTML = appState.logs.map(x => `<div style="padding:5px 8px; background:rgba(0,0,0,0.3); border-radius:6px; border:1px solid var(--card-border);">${x}</div>`).join('');
+            }
+        }
+
+        function watchTaskAd(required) {
+            if (typeof window.Adsgram !== 'undefined') {
+                const AdController = window.Adsgram.init({ blockId: "41585" });
+                AdController.show().then(() => {
+                    appState.watchedAds++;
+                    if (required === 10) {
+                        appState.coins += 1000;
+                        toast("🎉 أتممت المشاهدة! تم إضافة +1000 نقطة");
+                        addLog("إكمال مهمة 10 إعلانات (+1000 نقطة)", "المهام");
+                    }
+                    if (appState.watchedAds >= 20 && !appState.adsUnlocked) {
+                        appState.adsUnlocked = true;
+                        toast("🔓 مبروك! تم فتح ميزة طفي الإعلانات من الإعدادات");
+                        addLog("فتح قفل ميزة التحكم بالإعلانات", "الإعدادات");
+                    }
+                    saveState();
+                }).catch(() => toast("لم تتم مشاهدة الإعلان حتى النهاية."));
+            } else {
+                // محاكاة للتجربة في حال عدم وجود SDK تليجرام
+                appState.watchedAds++;
+                if (required === 10) appState.coins += 1000;
+                if (appState.watchedAds >= 20) appState.adsUnlocked = true;
+                toast("🎉 تمت مشاهدة الإعلان تجريبياً!");
+                addLog("مشاهدة إعلان تجريبي", "المهام");
+                saveState();
+            }
+        }
+
+        function toggleAdsState(checked) {
+            if (!appState.adsUnlocked) return;
+            appState.adsEnabled = checked;
+            saveState();
+            toast(checked ? "تم تشغيل الإعلانات الخفيفة" : "تم إيقاف الإعلانات بالكامل 👍");
+            addLog(`تغيير حالة الإعلانات إلى: ${checked ? "تشغيل" : "إيقاف"}`, "الإعدادات");
         }
 
         function showTab(id, btn) {
@@ -275,66 +403,7 @@
             if(btn) btn.classList.add('active');
         }
 
-        // Store Systems (15 Items)
-        const storeItems = [
-            { id: 1, name: "عضوية VIP برونزية", price: 100, icon: "fa-shield-halved" },
-            { id: 2, name: "عضوية VIP ذهبية", price: 300, icon: "fa-crown" },
-            { id: 3, name: "لقب 'الأسطورة' بالبروفايل", price: 150, icon: "fa-award" },
-            { id: 4, name: "مضاعف النقاط x2 لمدة يوم", price: 200, icon: "fa-bolt" },
-            { id: 5, name: "ثيم الواجهة الملكي", price: 250, icon: "fa-palette" },
-            { id: 6, name: "إشارة التوثيق المخصصة", price: 500, icon: "fa-circle-check" },
-            { id: 7, name: "صندوق مفاجآت عشوائي", price: 80, icon: "fa-box-open" },
-            { id: 8, name: "تذاكر تحدي إضافية", price: 50, icon: "fa-ticket" },
-            { id: 9, name: "إعادة محاولة في الألعاب", price: 40, icon: "fa-rotate-left" },
-            { id: 10, name: "تغيير لون اسمها بالدردشة", price: 120, icon: "fa-font" },
-            { id: 11, name: "إعلان مدعوم بالموقع لمدة ساعة", price: 600, icon: "fa-bullhorn" },
-            { id: 12, name: "باقة 500 نقطة هدية لصديق", price: 500, icon: "fa-gift" },
-            { id: 13, name: "رمز الحماية المتقدم", price: 180, icon: "fa-lock" },
-            { id: 14, name: "سرعة مضاعفة بعجلة الحظ", price: 90, icon: "fa-gauge-high" },
-            { id: 15, name: "شارة الداعم الأول للمشروع", price: 1000, icon: "fa-gem" }
-        ];
-
-        function renderStore() {
-            const container = document.getElementById('storeContainer');
-            container.innerHTML = storeItems.map(item => `
-                <div class="store-item">
-                    <div class="store-info">
-                        <div class="store-icon"><i class="fa-solid ${item.icon}"></i></div>
-                        <div>
-                            <h5 style="font-size:12px;">${item.name}</h5>
-                            <span style="font-size:10px; color:var(--gold);">${item.price} نقطة</span>
-                        </div>
-                    </div>
-                    <button class="btn btn-sm btn-purple" onclick="buyItem(${item.id}, ${item.price}, '${item.name}')">شراء</button>
-                </div>
-            `).join('');
-        }
-        renderStore();
-
-        function buyItem(id, price, name) {
-            if(coins >= price) {
-                updateCoins(-price);
-                toast(`🎉 تم شراء: ${name}`);
-                addLog(`شراء عنصر: ${name} (-${price} نقطة)`, "المتجر");
-            } else {
-                toast("❌ نقاطك لا تكفي للشراء!");
-            }
-        }
-
-        function triggerRealAd() {
-            if(typeof window.Adsgram !== 'undefined') {
-                const AdController = window.Adsgram.init({ blockId: "41585" });
-                AdController.show().then(() => {
-                    updateCoins(50);
-                    toast("🎉 تم إضافة +50 نقطة!");
-                    addLog("مشاهدة إعلان Adsgram بنجاح", "الإعلانات");
-                }).catch(() => toast("لم يتم اكتمال مشاهدة الإعلان."));
-            } else {
-                toast("⚠️ يرجى فتح التطبيق داخل تليجرام.");
-            }
-        }
-
-        // 10 Games Engine Logic
+        // Games Control
         function openGame(type) {
             const arena = document.getElementById('gameArena');
             const title = document.getElementById('gameTitle');
@@ -343,39 +412,24 @@
 
             if(type === 'xo') {
                 title.innerText = "لعبة XO";
-                content.innerHTML = `<div class="board">${[0,1,2,3,4,5,6,7,8].map(i => `<div class="cell" onclick="toast('تم النقر على الخلية ${i+1}')"></div>`).join('')}</div>`;
+                content.innerHTML = `<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:200px; margin:10px auto;">${[0,1,2,3,4,5,6,7,8].map(i => `<div style="height:60px; background:rgba(0,0,0,0.4); border-radius:8px; border:1px solid var(--card-border); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:bold; cursor:pointer;" onclick="toast('تم النقر')"></div>`).join('')}</div>`;
             } else if(type === 'rps') {
                 title.innerText = "حجرة ورقة مقص";
-                content.innerHTML = `<div style="display:flex; justify-content:space-around; margin:10px;"><button class="btn" onclick="updateCoins(10); toast('فوز! (+10)');">✊</button><button class="btn" onclick="updateCoins(10); toast('فوز! (+10)');">✋</button><button class="btn" onclick="updateCoins(10); toast('فوز! (+10)');">✌️</button></div>`;
-            } else if(type === 'num') {
-                title.innerText = "تخمين الرقم";
-                content.innerHTML = `<p style="text-align:center; font-size:12px; margin-bottom:8px;">خمن رقم بين 1 و 5</p><button class="btn btn-green" onclick="updateCoins(15); toast('تخمين صحيح! (+15)');">تخمين رقم 3</button>`;
-            } else if(type === 'memory') {
-                title.innerText = "اختبار الذاكرة";
-                content.innerHTML = `<p style="text-align:center; color:var(--gold);">احفظ الرقم: 8942</p><button class="btn" style="margin-top:8px;" onclick="updateCoins(20); toast('ذاكرة ممتازة! (+20)');">تحقق</button>`;
-            } else if(type === 'speed') {
-                title.innerText = "اختبار السرعة";
-                content.innerHTML = `<button class="btn btn-gold" onclick="updateCoins(25); toast('سرعة استجابة فائقة! (+25)');">اضغط فور ظهور اللون الأخضر!</button>`;
-            } else if(type === 'dice') {
-                title.innerText = "نرد الحظ";
-                content.innerHTML = `<button class="btn btn-purple" onclick="let r=Math.floor(Math.random()*6)+1; updateCoins(r*5); toast('ظهر الرقم '+r+' (+'+(r*5)+')');">رمي النرد 🎲</button>`;
-            } else if(type === 'math') {
-                title.innerText = "التحدي الرياضي";
-                content.innerHTML = `<p style="text-align:center; font-size:14px;">كم يساوي: 12 + 15 ؟</p><button class="btn btn-green" style="margin-top:8px;" onclick="updateCoins(20); toast('إجابة صحيحة! (+20)');">27</button>`;
-            } else if(type === 'color') {
-                title.innerText = "تطابق الألوان";
-                content.innerHTML = `<p style="text-align:center; color:var(--red);">أحمر</p><button class="btn" onclick="updateCoins(15); toast('مطابقة صحيحة! (+15)');">اختر اللون الصحيح</button>`;
+                content.innerHTML = `<div style="display:flex; justify-content:space-around; margin:10px;"><button class="btn" onclick="appState.coins+=10; saveState(); toast('فوز! (+10)');">✊</button><button class="btn" onclick="appState.coins+=10; saveState(); toast('فوز! (+10)');">✋</button><button class="btn" onclick="appState.coins+=10; saveState(); toast('فوز! (+10)');">✌️</button></div>`;
             } else if(type === 'clicker') {
                 title.innerText = "النقر السريع";
-                content.innerHTML = `<button class="btn btn-gold" onclick="updateCoins(1); toast('+1 نقطة');">انقر هنا بسرعة! 🖱️</button>`;
-            } else if(type === 'wheel') {
-                title.innerText = "عجلة الحظ";
-                content.innerHTML = `<button class="btn btn-purple" onclick="let p=Math.floor(Math.random()*50)+10; updateCoins(p); toast('فزت بـ '+p+' نقطة!');">تدوير العجلة 🎡</button>`;
+                content.innerHTML = `<button class="btn btn-gold" onclick="appState.coins+=1; saveState(); toast('+1 نقطة');">انقر هنا بسرعة! 🖱️</button>`;
+            } else {
+                title.innerText = "تحدي سريع";
+                content.innerHTML = `<button class="btn btn-purple" onclick="appState.coins+=15; saveState(); toast('ربحت 15 نقطة!');">بدء اللعب والتحدي 🎯</button>`;
             }
         }
 
         function closeArena() { document.getElementById('gameArena').style.display = 'none'; }
-        renderLogs();
+
+        // Initial Runtime Execution
+        detectSource();
+        updateUI();
     </script>
 </body>
 </html>
