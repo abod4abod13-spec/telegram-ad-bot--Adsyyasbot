@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>منصة عبد الله | Abood Ultimate Hub Pro</title>
 
-    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- Pusher WebSockets for Guaranteed Real-Time Online Play -->
-    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+    
+    <!-- Pusher JS Engine (الجيل الجديد السريع) -->
+    <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
 
-    <!-- ================= ADSTERRA POPUNDER CODE ================= -->
+    <!-- Adsterra Popunder -->
     <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
 
     <style>
@@ -118,13 +117,11 @@
 </head>
 <body>
 
-    <!-- 1. Real Status & Visitors Bar -->
     <div class="glass-card live-bar">
         <div><span class="online-dot"></span> <b>متواجدون الآن:</b> <span id="onlineCount" style="color:var(--accent);">24</span></div>
         <div><b>زوار اليوم:</b> <span id="realVisitorCount" style="color:var(--warning);">4,120</span></div>
     </div>
 
-    <!-- 2. Adsterra Banner Top -->
     <div class="banner-container" id="adTopSlot">
         <script type="text/javascript">
             atOptions = {
@@ -138,7 +135,6 @@
         <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
-    <!-- 3. Header -->
     <div class="glass-card header">
         <div class="profile" onclick="showTab('profileTab')">
             <div class="avatar" id="uAvatar">U</div>
@@ -152,7 +148,6 @@
         </div>
     </div>
 
-    <!-- 4. Navigation Bar -->
     <div class="glass-card nav-bar">
         <button class="nav-btn active" onclick="showTab('gamesTab', this)"><i class="fa-solid fa-gamepad"></i> الألعاب</button>
         <button class="nav-btn" onclick="showTab('tasksTab', this)"><i class="fa-solid fa-list-check"></i> المهام (25)</button>
@@ -161,18 +156,17 @@
         <button class="nav-btn" onclick="showTab('profileTab', this)"><i class="fa-solid fa-user"></i> حسابي</button>
     </div>
 
-    <!-- TAB 1: REAL-TIME MULTIPLAYER + SINGLEGAMES -->
     <div id="gamesTab" class="section active">
-        <!-- Online Lobby Card -->
+        <!-- Direct Pusher Online Lobby Card -->
         <div class="glass-card" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid var(--accent);">
-            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-globe"></i> التحدي والمواجهة الحية أونلاين (Live WebSockets)</h5>
-            <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ الروم وابعث الرابط لخصمك وتبدأ اللعبة فوراً بكلا الجهازين بنفس الوقت!</p>
+            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-bolt"></i> المواجهة الحية عبر Pusher</h5>
+            <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ الغرفة وأرسل الرابط للخصم للعب الأونلاين المباشر بسرعة فائقة!</p>
             <div style="display:flex; gap:6px;">
                 <select id="onlineGameType" style="padding:8px; border-radius:8px; background:#0f172a; color:#fff; border:1px solid var(--card-border); font-size:11px; flex:1;">
                     <option value="xo">لعبة XO المباشرة</option>
                     <option value="math">التحدي الرياضي المباشر</option>
                 </select>
-                <button class="btn btn-green btn-sm" onclick="createOnlineLobby()"><i class="fa-solid fa-link"></i> إنشاء غرفة</button>
+                <button class="btn btn-green btn-sm" onclick="createDirectLobby()"><i class="fa-solid fa-link"></i> إنشاء غرفة</button>
             </div>
             <div id="lobbyLinkBox" style="display:none; margin-top:10px; background:rgba(0,0,0,0.4); padding:8px; border-radius:8px;">
                 <input type="text" id="lobbyUrlInput" readonly style="width:100%; padding:6px; background:transparent; border:none; color:var(--warning); font-size:10px; text-align:center;">
@@ -196,7 +190,6 @@
                 <button onclick="closeArena()" style="background:none; border:none; color:var(--red); font-weight:bold; cursor:pointer;">✕ إغلاق</button>
             </div>
 
-            <!-- Multiplayer Live Player Profiles Card -->
             <div id="vsMatchCard" class="vs-card" style="display:none;">
                 <div class="vs-player">
                     <div class="vs-avatar" id="hostAvatar">?</div>
@@ -215,7 +208,6 @@
         </div>
     </div>
 
-    <!-- TAB 2: 25 DAILY TASKS -->
     <div id="tasksTab" class="section">
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:10px; color:var(--warning);"><i class="fa-solid fa-list-check"></i> الـ 25 مهمة اليومية المكثفة</h4>
@@ -223,7 +215,6 @@
         </div>
     </div>
 
-    <!-- TAB 3: STORE -->
     <div id="storeTab" class="section">
         <div class="glass-card">
             <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت</h4>
@@ -254,7 +245,6 @@
         </div>
     </div>
 
-    <!-- TAB 4: SETTINGS & ADS CONTROL -->
     <div id="settingsTab" class="section">
         <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
             <h4 style="font-size:13px; color:var(--secondary);"><i class="fa-solid fa-sliders"></i> التحكم بالإعلانات والموقع</h4>
@@ -262,7 +252,6 @@
         </div>
     </div>
 
-    <!-- TAB 5: DYNAMIC USER PROFILE -->
     <div id="profileTab" class="section">
         <div class="glass-card" style="font-size:12px; display:flex; flex-direction:column; gap:8px;">
             <h4 style="font-size:13px; color:var(--accent);"><i class="fa-solid fa-id-card"></i> بروفايل المستخدم الحقيقي</h4>
@@ -273,7 +262,6 @@
         </div>
     </div>
 
-    <!-- 5. Fixed Adsterra Banner Bottom -->
     <div class="fixed-bottom-ad" id="adBottomSlot">
         <script type="text/javascript">
           atOptions = {
@@ -287,7 +275,6 @@
         <script type="text/javascript" src="https://www.highperformanceformat.com/19caa55cbb03df3ad1f2030dd6449b8f/invoke.js"></script>
     </div>
 
-    <!-- MANDATORY 20-SECOND AD TIMER MODAL -->
     <div id="adTimerModal">
         <h3 style="color:var(--warning); margin-bottom:10px;">⏳ جاري إعداد المكافأة...</h3>
         <p style="font-size:12px; margin-bottom:15px; color:#cbd5e1;">يرجى الانتظار والتفاعل مع الإعلان المفتوح للحصول على محاولة جديدة!</p>
@@ -300,7 +287,6 @@
     <script>
         const adSmartLink = "https://www.effectivecpmnetwork.com/v211a62503?key=e4a8339043403ab9de463236f63f9f52";
 
-        // Read or Generate User Profile Dynamic Info
         let myProfile = {
             first_name: "زائر " + Math.floor(Math.random()*899+100),
             username: "user_" + Math.floor(Math.random()*8999+1000),
@@ -308,7 +294,6 @@
             bio: "لاعب نشط"
         };
 
-        // Extract Real Telegram Data directly
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
             const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
             myProfile.first_name = tgUser.first_name || myProfile.first_name;
@@ -317,14 +302,13 @@
             myProfile.bio = "عضو موثق بـ Telegram";
         }
 
-        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v8')) || {
+        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v9')) || {
             coins: 100,
-            watchedAds: 0,
-            lastWheelDate: null
+            watchedAds: 0
         };
 
         function saveState() {
-            localStorage.setItem('abood_hub_state_v8', JSON.stringify(appState));
+            localStorage.setItem('abood_hub_state_v9', JSON.stringify(appState));
             updateUI();
         }
 
@@ -358,74 +342,76 @@
             if(btn) btn.classList.add('active');
         }
 
-        /* ================= GUARANTEED WEBSOCKET MULTIPLAYER ENGINE ================= */
+        /* ================= GUARANTEED PUSHER ONLINE ENGINE ================= */
         let pusher = null;
         let channel = null;
-        let currentRoomId = null;
         let isHost = false;
+        let currentRoomId = null;
         let remotePlayerProfile = null;
 
-        function initPusher() {
-            if(!pusher) {
-                // Free Public Global Realtime Key
-                pusher = new Pusher('2483d297ff04f14ee1cb', { cluster: 'eu' });
-            }
-        }
+        // تهيئة Pusher بالمفاتيح المباشرة الخاصة بك
+        pusher = new Pusher('c0f13e9321019901479d', {
+            cluster: 'eu',
+            forceTLS: true
+        });
 
-        function createOnlineLobby() {
-            initPusher();
+        function createDirectLobby() {
             isHost = true;
-            currentRoomId = 'room_' + Math.floor(Math.random()*899999 + 100000);
+            currentRoomId = 'room-' + Math.floor(Math.random()*899999 + 100000);
             const gameType = document.getElementById('onlineGameType').value;
 
-            const baseUrl = window.location.href.split('?')[0];
-            const lobbyUrl = `${baseUrl}?room=${currentRoomId}&game=${gameType}`;
+            // Pusher require client events channel to start with client- for private setup or standard channels
+            channel = pusher.subscribe('client-' + currentRoomId);
 
-            document.getElementById('lobbyUrlInput').value = lobbyUrl;
-            document.getElementById('lobbyLinkBox').style.display = 'block';
+            channel.bind('pusher:subscription_succeeded', () => {
+                const baseUrl = window.location.href.split('?')[0];
+                const lobbyUrl = `${baseUrl}?room=${currentRoomId}&game=${gameType}`;
+                document.getElementById('lobbyUrlInput').value = lobbyUrl;
+                document.getElementById('lobbyLinkBox').style.display = 'block';
+                toast("✅ تم إنشاء غرفة Pusher بنجاح!");
+            });
 
-            connectToRoom(currentRoomId, gameType);
-            toast("✅ تم إنشاؤها! انسخ الرابط وابعثه لخصمك");
+            bindChannelEvents(gameType);
         }
 
-        function connectToRoom(roomId, gameType) {
-            channel = pusher.subscribe(roomId);
+        function joinDirectLobby(targetRoomId, gameType) {
+            isHost = false;
+            currentRoomId = targetRoomId;
+            channel = pusher.subscribe('client-' + currentRoomId);
 
-            channel.bind('client-join', function(data) {
+            channel.bind('pusher:subscription_succeeded', () => {
+                document.getElementById('onlineStatusText').innerText = "✅ متصل عبر Pusher بنجاح!";
+                toast("⚡ تم الاتصال المباشر مع المستضيف!");
+                
+                // إرسال معلومات البروفايل للمستضيف
+                channel.trigger('client-profile', { user: myProfile, game: gameType });
+            });
+
+            bindChannelEvents(gameType);
+        }
+
+        function bindChannelEvents(gameType) {
+            channel.bind('client-profile', (data) => {
                 remotePlayerProfile = data.user;
-                toast(`⚡ انضم الخصم (${remotePlayerProfile.first_name}) إلى الغرفة!`);
-                document.getElementById('onlineStatusText').innerText = "✅ متصل مع الخصم الحقيقي الآن!";
-                
                 setupVSProfiles(remotePlayerProfile, isHost);
+                document.getElementById('onlineStatusText').innerText = "✅ تم دخول الخصم، تبدأ اللعبة الآن!";
                 
-                // Host sends back his profile to guest
-                if(isHost) {
-                    broadcastData('client-host-info', { user: myProfile, game: gameType });
-                    initGame(gameType, true);
+                if (isHost) {
+                    // المستضيف يرسل بروفايله أيضاً للداخل
+                    channel.trigger('client-profile-reply', { user: myProfile, game: gameType });
                 }
+                initGame(data.game || gameType, true);
             });
 
-            channel.bind('client-host-info', function(data) {
+            channel.bind('client-profile-reply', (data) => {
                 remotePlayerProfile = data.user;
                 setupVSProfiles(remotePlayerProfile, isHost);
-                initGame(data.game, true);
+                initGame(data.game || gameType, true);
             });
 
-            channel.bind('client-move-xo', function(data) {
+            channel.bind('client-move-xo', (data) => {
                 applyRemoteXO(data.index);
             });
-
-            // Announce joining after subscribing
-            setTimeout(() => {
-                broadcastData('client-join', { user: myProfile });
-            }, 800);
-        }
-
-        function broadcastData(eventName, payload) {
-            if(channel) {
-                // Client-to-Client Trigger
-                channel.trigger(eventName, payload);
-            }
         }
 
         function copyLobbyUrl() {
@@ -438,13 +424,10 @@
         function checkUrlOnlineMatch() {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.has('room') && urlParams.has('game')) {
-                currentRoomId = urlParams.get('room');
+                const roomId = urlParams.get('room');
                 const gameType = urlParams.get('game');
-                isHost = false;
-
-                initPusher();
-                connectToRoom(currentRoomId, gameType);
-                toast("⚡ جاري الاتصال بالغرفة المباشرة...");
+                toast("⚡ جاري الاتصال بالخصم عبر Pusher...");
+                joinDirectLobby(roomId, gameType);
             }
         }
 
@@ -497,7 +480,6 @@
             if(pendingCallback) pendingCallback();
         }
 
-        /* TASKS */
         function render25Tasks() {
             const container = document.getElementById('dailyTasksList');
             let html = '';
@@ -538,12 +520,10 @@
             toast("🔥 تم تفعيل الإعلانات المكثفة!");
         }
 
-        /* ================= GAMES ENGINE ================= */
+        /* GAMES ENGINE */
         let gameTemp = { isOnlineMode: false, myTurn: true };
 
-        function startWheelGame() {
-            initGame('wheel');
-        }
+        function startWheelGame() { initGame('wheel'); }
 
         function initGame(type, isOnline = false) {
             const arena = document.getElementById('gameArena');
@@ -564,7 +544,7 @@
                 `;
                 drawWheel(0);
             } else if (type === 'xo') {
-                title.innerText = isOnline ? "⚔️ مواجهة أونلاين حية: لعبة XO" : "2. لعبة XO ضد الـ AI";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين حية (Pusher): لعبة XO" : "2. لعبة XO ضد الـ AI";
                 gameTemp.xoBoard = ["","","","","","","","",""];
                 gameTemp.mySymbol = isHost ? "X" : "O";
                 gameTemp.myTurn = isHost;
@@ -608,7 +588,6 @@
             }
         }
 
-        /* WHEEL ENGINE */
         const segments = ["100", "500", "0", "1000", "200", "50"];
         const colors = ["#4f46e5", "#818cf8", "#ef4444", "#facc15", "#22c55e", "#8b5cf6"];
 
@@ -656,7 +635,6 @@
             requestAnimationFrame(animate);
         }
 
-        /* XO ENGINE */
         function renderXO() {
             const content = document.getElementById('arenaContent');
             let turnStatus = gameTemp.isOnlineMode ? (gameTemp.myTurn ? "<span style='color:var(--accent)'>دورك الآن!</span>" : "<span style='color:var(--red)'>دور الخصم...</span>") : "";
@@ -676,7 +654,7 @@
                 gameTemp.myTurn = false;
                 renderXO();
 
-                broadcastData('client-move-xo', { index: i });
+                if(channel) channel.trigger('client-move-xo', { index: i });
 
                 if(checkXOWin(gameTemp.mySymbol)) {
                     appState.coins += 150; saveState();
@@ -715,7 +693,6 @@
             return wins.some(w => b[w[0]] === p && b[w[1]] === p && b[w[2]] === p);
         }
 
-        /* RPS ENGINE */
         function playRPS(user) {
             const moves = ['rock', 'paper', 'scissors'];
             const ai = moves[Math.floor(Math.random()*3)];
@@ -729,7 +706,6 @@
             }
         }
 
-        /* NUMBER GUESS */
         function checkNumGuess() {
             const v = parseInt(document.getElementById('numInp').value);
             if(v === gameTemp.targetNum) {
@@ -741,7 +717,6 @@
             }
         }
 
-        /* CLICKER */
         function handleClicker() {
             if(!gameTemp.active) {
                 gameTemp.active = true;
@@ -764,7 +739,6 @@
             document.getElementById('clickBtn').innerText = `النقرات: ${gameTemp.clicks}`;
         }
 
-        /* MATH ENGINE */
         function checkMathAns() {
             const v = parseInt(document.getElementById('mathInp').value);
             if(v === gameTemp.mathAns) {
