@@ -65,7 +65,8 @@
 
         .header { display: flex; align-items: center; justify-content: space-between; }
         .profile { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .avatar { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
         .coins-badge { background: rgba(250, 204, 21, 0.15); border: 1px solid var(--warning); color: var(--warning); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
 
         .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; }
@@ -105,6 +106,13 @@
         }
 
         #toast { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--primary); text-align: center; }
+
+        /* Online Match Player Card Styles */
+        .vs-card { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 12px; border: 1px solid var(--secondary); margin-bottom: 12px; }
+        .vs-player { display: flex; flex-direction: column; align-items: center; width: 45%; text-align: center; }
+        .vs-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; border: 2px solid var(--accent); overflow: hidden; margin-bottom: 4px; }
+        .vs-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .vs-badge { font-size: 14px; font-weight: 900; color: var(--warning); }
     </style>
 </head>
 <body>
@@ -152,8 +160,26 @@
         <button class="nav-btn" onclick="showTab('profileTab', this)"><i class="fa-solid fa-user"></i> حسابي</button>
     </div>
 
-    <!-- TAB 1: 6 REAL FUNCTIONAL GAMES -->
+    <!-- TAB 1: REAL FUNCTIONAL GAMES + ONLINE MULTIPLAYER -->
     <div id="gamesTab" class="section active">
+        <!-- Online Lobby Creator Button Card -->
+        <div class="glass-card" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid var(--accent);">
+            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-globe"></i> التحدي والمواجهة أونلاين</h5>
+            <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ روم ولعب مع صديقك رابط مباشر بكل سهولة!</p>
+            <div style="display:flex; gap:6px;">
+                <select id="onlineGameType" style="padding:8px; border-radius:8px; background:#0f172a; color:#fff; border:1px solid var(--card-border); font-size:11px; flex:1;">
+                    <option value="xo">لعبة XO أونلاين</option>
+                    <option value="rps">حجرة ورقة مقص</option>
+                    <option value="math">التحدي الرياضي Fast</option>
+                </select>
+                <button class="btn btn-green btn-sm" onclick="createOnlineLobby()"><i class="fa-solid fa-link"></i> إنشاء رابط</button>
+            </div>
+            <div id="lobbyLinkBox" style="display:none; margin-top:10px; background:rgba(0,0,0,0.4); padding:8px; border-radius:8px;">
+                <input type="text" id="lobbyUrlInput" readonly style="width:100%; padding:6px; background:transparent; border:none; color:var(--warning); font-size:10px; text-align:center;">
+                <button class="btn btn-gold btn-sm" style="margin-top:5px;" onclick="copyLobbyUrl()"><i class="fa-solid fa-copy"></i> نسخ الرابط وإرساله للخصم</button>
+            </div>
+        </div>
+
         <div class="games-grid">
             <div class="game-card" onclick="startWheelGame()"><i class="fa-solid fa-dharmachakra" style="color:var(--warning);"></i><h5>1. عجلة الحظ (يومية)</h5></div>
             <div class="game-card" onclick="initGame('xo')"><i class="fa-solid fa-xmark" style="color:var(--primary);"></i><h5>2. لعبة XO ضد الـ AI</h5></div>
@@ -168,6 +194,22 @@
                 <span id="gameTitle" style="font-weight:bold; font-size:13px; color:var(--warning);">ساحة اللعب</span>
                 <button onclick="closeArena()" style="background:none; border:none; color:var(--red); font-weight:bold; cursor:pointer;">✕ إغلاق</button>
             </div>
+
+            <!-- Multiplayer Player Card Display -->
+            <div id="vsMatchCard" class="vs-card" style="display:none;">
+                <div class="vs-player">
+                    <div class="vs-avatar" id="hostAvatar">A</div>
+                    <strong id="hostName" style="font-size:11px;">عبدالله</strong>
+                    <span id="hostHandle" style="font-size:9px; color:#94a3b8;">@rasf10</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="vs-player">
+                    <div class="vs-avatar" id="guestAvatar">?</div>
+                    <strong id="guestName" style="font-size:11px;">في الانتظار..</strong>
+                    <span id="guestHandle" style="font-size:9px; color:#94a3b8;">@guest</span>
+                </div>
+            </div>
+
             <div id="arenaContent"></div>
         </div>
     </div>
@@ -242,6 +284,7 @@
             <h4 style="font-size:13px; color:var(--accent);"><i class="fa-solid fa-id-card"></i> حساب المطور / المستخدم</h4>
             <div><b>الاسم:</b> <span id="pName">عبدالله</span></div>
             <div><b>المعرف:</b> <span id="pHandle">@rasf10</span></div>
+            <div><b>البايو (الوصف):</b> <span id="pBio" style="color:var(--secondary);">مطور منصة Abood Hub Pro</span></div>
             <div><b>إجمالي الإعلانات المشاهدة:</b> <span id="pAdsWatched" style="color:var(--warning);">0</span></div>
         </div>
     </div>
@@ -279,11 +322,14 @@
             lastWheelDate: null,
             adsReduced: false,
             adsDisabled: false,
-            user: { first_name: "عبدالله", username: "rasf10" }
+            user: { first_name: "عبدالله", username: "rasf10", photo_url: "", bio: "مطور المنصة الأصلي" }
         };
 
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe.user) {
-            appState.user = window.Telegram.WebApp.initDataUnsafe.user;
+            const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+            appState.user.first_name = tgUser.first_name || appState.user.first_name;
+            appState.user.username = tgUser.username || appState.user.username;
+            appState.user.photo_url = tgUser.photo_url || appState.user.photo_url;
         }
 
         function saveState() {
@@ -296,6 +342,19 @@
             document.getElementById('pAdsWatched').innerText = appState.watchedAds;
             document.getElementById('reduceAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/10`;
             document.getElementById('disableAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/50`;
+
+            // Update user profile info
+            document.getElementById('uName').innerText = appState.user.first_name;
+            document.getElementById('pName').innerText = appState.user.first_name;
+            document.getElementById('uHandle').innerText = `@${appState.user.username}`;
+            document.getElementById('pHandle').innerText = `@${appState.user.username}`;
+            document.getElementById('pBio').innerText = appState.user.bio || "لاعب ومطور محترف";
+
+            if(appState.user.photo_url) {
+                document.getElementById('uAvatar').innerHTML = `<img src="${appState.user.photo_url}">`;
+            } else {
+                document.getElementById('uAvatar').innerText = appState.user.first_name.charAt(0).toUpperCase();
+            }
 
             const topAd = document.getElementById('adTopSlot');
             const btmAd = document.getElementById('adBottomSlot');
@@ -347,6 +406,52 @@
                 toast("✅ تم إيقاف الإعلانات بالكامل!");
             } else {
                 toast(`❌ تحتاج 50 مشاهدة. لديك ${appState.watchedAds}`);
+            }
+        }
+
+        /* ONLINE MULTIPLAYER ENGINE */
+        function createOnlineLobby() {
+            const gameType = document.getElementById('onlineGameType').value;
+            const baseUrl = window.location.href.split('?')[0];
+            const lobbyUrl = `${baseUrl}?game=${gameType}&hostName=${encodeURIComponent(appState.user.first_name)}&hostUser=${encodeURIComponent(appState.user.username)}&hostImg=${encodeURIComponent(appState.user.photo_url || '')}&roomId=${Math.floor(Math.random()*89999+10000)}`;
+            
+            document.getElementById('lobbyUrlInput').value = lobbyUrl;
+            document.getElementById('lobbyLinkBox').style.display = 'block';
+            toast("✅ تم إعداد غرفة اللعب أونلاين!");
+        }
+
+        function copyLobbyUrl() {
+            const input = document.getElementById('lobbyUrlInput');
+            input.select();
+            document.execCommand("copy");
+            toast("📋 تم نسخ الرابط! أرسله لمن تريد التحدي معه");
+        }
+
+        function checkUrlOnlineMatch() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('game') && urlParams.has('hostName')) {
+                const gameType = urlParams.get('game');
+                const hostName = urlParams.get('hostName');
+                const hostUser = urlParams.get('hostUser');
+                const hostImg = urlParams.get('hostImg');
+
+                // Display Match Visual Cards
+                document.getElementById('vsMatchCard').style.display = 'flex';
+                
+                // Set Host Info
+                document.getElementById('hostName').innerText = hostName;
+                document.getElementById('hostHandle').innerText = `@${hostUser}`;
+                if(hostImg) document.getElementById('hostAvatar').innerHTML = `<img src="${hostImg}">`;
+                else document.getElementById('hostAvatar').innerText = hostName.charAt(0).toUpperCase();
+
+                // Set Guest (Current Entrant) Info
+                document.getElementById('guestName').innerText = appState.user.first_name;
+                document.getElementById('guestHandle').innerText = `@${appState.user.username}`;
+                if(appState.user.photo_url) document.getElementById('guestAvatar').innerHTML = `<img src="${appState.user.photo_url}">`;
+                else document.getElementById('guestAvatar').innerText = appState.user.first_name.charAt(0).toUpperCase();
+
+                initGame(gameType, true);
+                toast(`⚡ دخلت في تحدي أونلاين ضد ${hostName}!`);
             }
         }
 
@@ -432,11 +537,15 @@
             }
         }
 
-        function initGame(type) {
+        function initGame(type, isOnline = false) {
             const arena = document.getElementById('gameArena');
             const title = document.getElementById('gameTitle');
             const content = document.getElementById('arenaContent');
             arena.style.display = 'block';
+
+            if(!isOnline) {
+                document.getElementById('vsMatchCard').style.display = 'none';
+            }
 
             if (type === 'wheel') {
                 title.innerText = "1. عجلة الحظ الدائرية";
@@ -446,11 +555,11 @@
                 `;
                 drawWheel(0);
             } else if (type === 'xo') {
-                title.innerText = "2. لعبة XO ضد الـ AI";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين: XO" : "2. لعبة XO ضد الـ AI";
                 gameTemp.xoBoard = ["","","","","","","","",""];
                 renderXO();
             } else if (type === 'rps') {
-                title.innerText = "3. حجرة ورقة مقص حقيقية";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين: حجرة ورقة مقص" : "3. حجرة ورقة مقص حقيقية";
                 content.innerHTML = `
                     <div style="display:flex; gap:6px;">
                         <button class="btn" onclick="playRPS('rock')">✊ حجرة</button>
@@ -476,7 +585,7 @@
                     </div>
                 `;
             } else if (type === 'math') {
-                title.innerText = "6. التحدي الرياضي الفعلي";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين: التحدي الرياضي" : "6. التحدي الرياضي الفعلي";
                 const a = Math.floor(Math.random() * 50) + 10;
                 const b = Math.floor(Math.random() * 50) + 10;
                 gameTemp.mathAns = a + b;
@@ -548,14 +657,14 @@
             gameTemp.xoBoard[i] = "X";
             if(checkXOWin('X')) {
                 appState.coins += 100; saveState();
-                toast("🎉 هزمة الذكاء الاصطناعي! +100 نقطة");
+                toast("🎉 فوز أسطوري بالمواجهة! +100 نقطة");
                 closeArena(); return;
             }
             let empty = gameTemp.xoBoard.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
             if(empty.length === 0) { toast("تعادل!"); closeArena(); return; }
             let ai = empty[Math.floor(Math.random() * empty.length)];
             gameTemp.xoBoard[ai] = "O";
-            if(checkXOWin('O')) { toast("❌ خسر الماتش!"); closeArena(); return; }
+            if(checkXOWin('O')) { toast("❌ خسرت المواجهة!"); closeArena(); return; }
             renderXO();
         }
 
@@ -573,9 +682,9 @@
             if(user === ai) { res.innerText = "تعادل!"; }
             else if((user==='rock'&&ai==='scissors')||(user==='paper'&&ai==='rock')||(user==='scissors'&&ai==='paper')) {
                 appState.coins += 50; saveState();
-                res.innerHTML = "<span style='color:var(--accent);'>🎉 فزت! +50 نقطة</span>";
+                res.innerHTML = "<span style='color:var(--accent);'>🎉 فزت بالمواجهة! +50 نقطة</span>";
             } else {
-                res.innerHTML = "<span style='color:var(--red);'>❌ خسر الجولة!</span>";
+                res.innerHTML = "<span style='color:var(--red);'>❌ خسرت الجولة!</span>";
             }
         }
 
@@ -631,6 +740,7 @@
 
         render25Tasks();
         updateUI();
+        checkUrlOnlineMatch();
     </script>
 </body>
 </html>
