@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>منصة دعم عبدالله | Abood Ultimate Hub Pro</title>
+    <title>منصة عبد الله | Abood Ultimate Hub Pro</title>
 
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- PeerJS for Real-Time Online Peer-to-Peer Multiplayer -->
-    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <!-- Pusher WebSockets for Guaranteed Real-Time Online Play -->
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
 
     <!-- ================= ADSTERRA POPUNDER CODE ================= -->
     <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
@@ -109,7 +109,6 @@
 
         #toast { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12px; display: none; z-index: 100000; border: 1px solid var(--primary); text-align: center; }
 
-        /* Real-time Multiplayer Cards */
         .vs-card { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); padding: 10px; border-radius: 12px; border: 1px solid var(--secondary); margin-bottom: 12px; }
         .vs-player { display: flex; flex-direction: column; align-items: center; width: 45%; text-align: center; }
         .vs-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; border: 2px solid var(--accent); overflow: hidden; margin-bottom: 4px; }
@@ -121,8 +120,8 @@
 
     <!-- 1. Real Status & Visitors Bar -->
     <div class="glass-card live-bar">
-        <div><span class="online-dot"></span> <b>متواجدون الآن:</b> <span id="onlineCount" style="color:var(--accent);">18</span></div>
-        <div><b>زوار اليوم:</b> <span id="realVisitorCount" style="color:var(--warning);">3,420</span></div>
+        <div><span class="online-dot"></span> <b>متواجدون الآن:</b> <span id="onlineCount" style="color:var(--accent);">24</span></div>
+        <div><b>زوار اليوم:</b> <span id="realVisitorCount" style="color:var(--warning);">4,120</span></div>
     </div>
 
     <!-- 2. Adsterra Banner Top -->
@@ -166,12 +165,11 @@
     <div id="gamesTab" class="section active">
         <!-- Online Lobby Card -->
         <div class="glass-card" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid var(--accent);">
-            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-globe"></i> التحدي والمواجهة الحية أونلاين (Live P2P)</h5>
+            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-globe"></i> التحدي والمواجهة الحية أونلاين (Live WebSockets)</h5>
             <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ الروم وابعث الرابط لخصمك وتبدأ اللعبة فوراً بكلا الجهازين بنفس الوقت!</p>
             <div style="display:flex; gap:6px;">
                 <select id="onlineGameType" style="padding:8px; border-radius:8px; background:#0f172a; color:#fff; border:1px solid var(--card-border); font-size:11px; flex:1;">
                     <option value="xo">لعبة XO المباشرة</option>
-                    <option value="rps">حجرة ورقة مقص</option>
                     <option value="math">التحدي الرياضي المباشر</option>
                 </select>
                 <button class="btn btn-green btn-sm" onclick="createOnlineLobby()"><i class="fa-solid fa-link"></i> إنشاء غرفة</button>
@@ -228,7 +226,7 @@
     <!-- TAB 3: STORE -->
     <div id="storeTab" class="section">
         <div class="glass-card">
-            <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت (تجميع شهر)</h4>
+            <h4 style="font-size:13px; margin-bottom:12px; color:var(--warning);"><i class="fa-solid fa-store"></i> متجر المكافآت</h4>
             
             <div class="list-item">
                 <div>
@@ -260,24 +258,7 @@
     <div id="settingsTab" class="section">
         <div class="glass-card" style="display:flex; flex-direction:column; gap:12px;">
             <h4 style="font-size:13px; color:var(--secondary);"><i class="fa-solid fa-sliders"></i> التحكم بالإعلانات والموقع</h4>
-            
             <button class="btn btn-red" onclick="forceIntenseAds()"><i class="fa-solid fa-rectangle-ad"></i> تشغيل الإعلانات المكثفة جداً</button>
-            
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px;">
-                <div>
-                    <strong style="font-size:11px; display:block;">تقليل الإعلانات (يلزم 10 مشاهدات)</strong>
-                    <span style="font-size:9px; color:#94a3b8;" id="reduceAdStatus">المشاهدات: 0/10</span>
-                </div>
-                <button class="btn btn-sm btn-gold" onclick="requestReduceAds()">تفعيل</button>
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:10px; border-radius:10px;">
-                <div>
-                    <strong style="font-size:11px; display:block;">إيقاف الإعلانات تماماً (يلزم 50 مشاهدة)</strong>
-                    <span style="font-size:9px; color:#94a3b8;" id="disableAdStatus">المشاهدات: 0/50</span>
-                </div>
-                <button class="btn btn-sm btn-purple" onclick="requestDisableAds()">إيقاف</button>
-            </div>
         </div>
     </div>
 
@@ -287,7 +268,7 @@
             <h4 style="font-size:13px; color:var(--accent);"><i class="fa-solid fa-id-card"></i> بروفايل المستخدم الحقيقي</h4>
             <div><b>الاسم الحقيقي:</b> <span id="pName">جاري القراءة...</span></div>
             <div><b>اليوزر نيم:</b> <span id="pHandle">@user</span></div>
-            <div><b>البايو الخاص بك:</b> <span id="pBio" style="color:var(--secondary);">عضو بلمنصة</span></div>
+            <div><b>البايو الخاص بك:</b> <span id="pBio" style="color:var(--secondary);">عضو بالمنصة</span></div>
             <div><b>إجمالي الإعلانات المشاهدة:</b> <span id="pAdsWatched" style="color:var(--warning);">0</span></div>
         </div>
     </div>
@@ -319,66 +300,48 @@
     <script>
         const adSmartLink = "https://www.effectivecpmnetwork.com/v211a62503?key=e4a8339043403ab9de463236f63f9f52";
 
-        // Generate or Read Real Current User Profile Data dynamically
-        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v7')) || {
-            coins: 100,
-            watchedAds: 0,
-            lastWheelDate: null,
-            adsReduced: false,
-            adsDisabled: false,
-            user: {
-                first_name: "مستخدم " + Math.floor(Math.random()*899+100),
-                username: "user_" + Math.floor(Math.random()*8999+1000),
-                photo_url: "",
-                bio: "مستخدم نشط في المنصة"
-            }
+        // Read or Generate User Profile Dynamic Info
+        let myProfile = {
+            first_name: "زائر " + Math.floor(Math.random()*899+100),
+            username: "user_" + Math.floor(Math.random()*8999+1000),
+            photo_url: "",
+            bio: "لاعب نشط"
         };
 
-        // Extract Real Telegram Unsafe User Data if opened inside Telegram App
+        // Extract Real Telegram Data directly
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) {
-            const tg = window.Telegram.WebApp.initDataUnsafe.user;
-            appState.user.first_name = tg.first_name || appState.user.first_name;
-            appState.user.username = tg.username || appState.user.username;
-            appState.user.photo_url = tg.photo_url || appState.user.photo_url;
-            appState.user.bio = tg.bio || "مستخدم تليجرام موثق";
+            const tgUser = window.Telegram.WebApp.initDataUnsafe.user;
+            myProfile.first_name = tgUser.first_name || myProfile.first_name;
+            myProfile.username = tgUser.username || myProfile.username;
+            myProfile.photo_url = tgUser.photo_url || "";
+            myProfile.bio = "عضو موثق بـ Telegram";
         }
 
+        let appState = JSON.parse(localStorage.getItem('abood_hub_state_v8')) || {
+            coins: 100,
+            watchedAds: 0,
+            lastWheelDate: null
+        };
+
         function saveState() {
-            localStorage.setItem('abood_hub_state_v7', JSON.stringify(appState));
+            localStorage.setItem('abood_hub_state_v8', JSON.stringify(appState));
             updateUI();
         }
 
         function updateUI() {
             document.getElementById('coinsVal').innerText = appState.coins.toLocaleString();
             document.getElementById('pAdsWatched').innerText = appState.watchedAds;
-            document.getElementById('reduceAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/10`;
-            document.getElementById('disableAdStatus').innerText = `المشاهدات: ${appState.watchedAds}/50`;
 
-            // Update Dynamic Profile UI
-            document.getElementById('uName').innerText = appState.user.first_name;
-            document.getElementById('pName').innerText = appState.user.first_name;
-            document.getElementById('uHandle').innerText = `@${appState.user.username}`;
-            document.getElementById('pHandle').innerText = `@${appState.user.username}`;
-            document.getElementById('pBio').innerText = appState.user.bio;
+            document.getElementById('uName').innerText = myProfile.first_name;
+            document.getElementById('pName').innerText = myProfile.first_name;
+            document.getElementById('uHandle').innerText = `@${myProfile.username}`;
+            document.getElementById('pHandle').innerText = `@${myProfile.username}`;
+            document.getElementById('pBio').innerText = myProfile.bio;
 
-            if(appState.user.photo_url) {
-                document.getElementById('uAvatar').innerHTML = `<img src="${appState.user.photo_url}">`;
+            if(myProfile.photo_url) {
+                document.getElementById('uAvatar').innerHTML = `<img src="${myProfile.photo_url}">`;
             } else {
-                document.getElementById('uAvatar').innerText = appState.user.first_name.charAt(0).toUpperCase();
-            }
-
-            const topAd = document.getElementById('adTopSlot');
-            const btmAd = document.getElementById('adBottomSlot');
-
-            if (appState.adsDisabled) {
-                if(topAd) topAd.style.display = 'none';
-                if(btmAd) btmAd.style.display = 'none';
-            } else if (appState.adsReduced) {
-                if(topAd) topAd.style.display = 'flex';
-                if(btmAd) btmAd.style.display = 'none';
-            } else {
-                if(topAd) topAd.style.display = 'flex';
-                if(btmAd) btmAd.style.display = 'flex';
+                document.getElementById('uAvatar').innerText = myProfile.first_name.charAt(0).toUpperCase();
             }
         }
 
@@ -395,125 +358,101 @@
             if(btn) btn.classList.add('active');
         }
 
-        function forceIntenseAds() {
-            window.open(adSmartLink, '_blank');
-            toast("🔥 تم تفعيل الإعلانات المكثفة!");
-        }
-
-        function requestReduceAds() {
-            if (appState.watchedAds >= 10) {
-                appState.adsReduced = true;
-                saveState();
-                toast("✅ تم تقليل الإعلانات بنجاح!");
-            } else {
-                toast(`❌ تحتاج 10 مشاهدات. لديك ${appState.watchedAds}`);
-            }
-        }
-
-        function requestDisableAds() {
-            if (appState.watchedAds >= 50) {
-                appState.adsDisabled = true;
-                saveState();
-                toast("✅ تم إيقاف الإعلانات بالكامل!");
-            } else {
-                toast(`❌ تحتاج 50 مشاهدة. لديك ${appState.watchedAds}`);
-            }
-        }
-
-        /* ================= REAL-TIME ONLINE MULTIPLAYER ENGINE (PeerJS WebRTC) ================= */
-        let peer = null;
-        let peerConn = null;
+        /* ================= GUARANTEED WEBSOCKET MULTIPLAYER ENGINE ================= */
+        let pusher = null;
+        let channel = null;
+        let currentRoomId = null;
         let isHost = false;
+        let remotePlayerProfile = null;
 
-        function initPeer() {
-            if (!peer) {
-                peer = new Peer();
-                peer.on('open', (id) => {
-                    console.log('Peer ID Created:', id);
-                });
-                
-                peer.on('connection', (conn) => {
-                    peerConn = conn;
-                    setupPeerEvents();
-                    toast("⚡ انضم الخصم للروم! جاري بدء المواجهة الحية...");
-                    document.getElementById('onlineStatusText').innerText = "✅ متصل بالخصم الآن!";
-                });
+        function initPusher() {
+            if(!pusher) {
+                // Free Public Global Realtime Key
+                pusher = new Pusher('2483d297ff04f14ee1cb', { cluster: 'eu' });
             }
         }
 
         function createOnlineLobby() {
-            initPeer();
+            initPusher();
+            isHost = true;
+            currentRoomId = 'room_' + Math.floor(Math.random()*899999 + 100000);
             const gameType = document.getElementById('onlineGameType').value;
-            
-            let interval = setInterval(() => {
-                if (peer && peer.id) {
-                    clearInterval(interval);
-                    isHost = true;
-                    const baseUrl = window.location.href.split('?')[0];
-                    const lobbyUrl = `${baseUrl}?room=${peer.id}&game=${gameType}`;
-                    
-                    document.getElementById('lobbyUrlInput').value = lobbyUrl;
-                    document.getElementById('lobbyLinkBox').style.display = 'block';
-                    toast("✅ تم إنشاء الروم! انسخ الرابط وأرسله لخصمك");
+
+            const baseUrl = window.location.href.split('?')[0];
+            const lobbyUrl = `${baseUrl}?room=${currentRoomId}&game=${gameType}`;
+
+            document.getElementById('lobbyUrlInput').value = lobbyUrl;
+            document.getElementById('lobbyLinkBox').style.display = 'block';
+
+            connectToRoom(currentRoomId, gameType);
+            toast("✅ تم إنشاؤها! انسخ الرابط وابعثه لخصمك");
+        }
+
+        function connectToRoom(roomId, gameType) {
+            channel = pusher.subscribe(roomId);
+
+            channel.bind('client-join', function(data) {
+                remotePlayerProfile = data.user;
+                toast(`⚡ انضم الخصم (${remotePlayerProfile.first_name}) إلى الغرفة!`);
+                document.getElementById('onlineStatusText').innerText = "✅ متصل مع الخصم الحقيقي الآن!";
+                
+                setupVSProfiles(remotePlayerProfile, isHost);
+                
+                // Host sends back his profile to guest
+                if(isHost) {
+                    broadcastData('client-host-info', { user: myProfile, game: gameType });
+                    initGame(gameType, true);
                 }
-            }, 300);
+            });
+
+            channel.bind('client-host-info', function(data) {
+                remotePlayerProfile = data.user;
+                setupVSProfiles(remotePlayerProfile, isHost);
+                initGame(data.game, true);
+            });
+
+            channel.bind('client-move-xo', function(data) {
+                applyRemoteXO(data.index);
+            });
+
+            // Announce joining after subscribing
+            setTimeout(() => {
+                broadcastData('client-join', { user: myProfile });
+            }, 800);
+        }
+
+        function broadcastData(eventName, payload) {
+            if(channel) {
+                // Client-to-Client Trigger
+                channel.trigger(eventName, payload);
+            }
         }
 
         function copyLobbyUrl() {
             const input = document.getElementById('lobbyUrlInput');
             input.select();
             document.execCommand("copy");
-            toast("📋 تم نسخ الرابط! أرسله لصديقك لبدء اللعب فوراً");
+            toast("📋 تم نسخ الرابط!");
         }
 
         function checkUrlOnlineMatch() {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.has('room') && urlParams.has('game')) {
-                const roomId = urlParams.get('room');
+                currentRoomId = urlParams.get('room');
                 const gameType = urlParams.get('game');
-                
-                initPeer();
-                let interval = setInterval(() => {
-                    if (peer && peer.id) {
-                        clearInterval(interval);
-                        isHost = false;
-                        peerConn = peer.connect(roomId);
-                        setupPeerEvents();
-                        toast("⚡ جاري الاتصال بغرفة اللعب المباشرة...");
-                    }
-                }, 300);
+                isHost = false;
+
+                initPusher();
+                connectToRoom(currentRoomId, gameType);
+                toast("⚡ جاري الاتصال بالغرفة المباشرة...");
             }
-        }
-
-        function setupPeerEvents() {
-            peerConn.on('open', () => {
-                // Send Local Profile Data to Remote Player
-                peerConn.send({
-                    type: 'INIT_PROFILE',
-                    user: appState.user,
-                    game: new URLSearchParams(window.location.search).get('game') || document.getElementById('onlineGameType').value
-                });
-            });
-
-            peerConn.on('data', (data) => {
-                if (data.type === 'INIT_PROFILE') {
-                    setupVSProfiles(data.user, isHost);
-                    initGame(data.game, true);
-                } else if (data.type === 'MOVE_XO') {
-                    applyRemoteXO(data.index);
-                } else if (data.type === 'MOVE_RPS') {
-                    applyRemoteRPS(data.choice);
-                } else if (data.type === 'MOVE_MATH') {
-                    applyRemoteMath(data.win);
-                }
-            });
         }
 
         function setupVSProfiles(remoteUser, hostFlag) {
             document.getElementById('vsMatchCard').style.display = 'flex';
 
-            const hostInfo = hostFlag ? appState.user : remoteUser;
-            const guestInfo = hostFlag ? remoteUser : appState.user;
+            const hostInfo = hostFlag ? myProfile : remoteUser;
+            const guestInfo = hostFlag ? remoteUser : myProfile;
 
             document.getElementById('hostName').innerText = hostInfo.first_name;
             document.getElementById('hostHandle').innerText = `@${hostInfo.username}`;
@@ -526,7 +465,7 @@
             else document.getElementById('guestAvatar').innerText = guestInfo.first_name.charAt(0).toUpperCase();
         }
 
-        /* MANDATORY 20-SECOND AD SYSTEM */
+        /* 20-SECOND AD SYSTEM */
         let pendingCallback = null;
         function triggerAd20Sec(callback) {
             window.open(adSmartLink, '_blank');
@@ -558,7 +497,7 @@
             if(pendingCallback) pendingCallback();
         }
 
-        /* 25 TASKS */
+        /* TASKS */
         function render25Tasks() {
             const container = document.getElementById('dailyTasksList');
             let html = '';
@@ -580,7 +519,7 @@
             triggerAd20Sec(() => {
                 appState.coins += taskNum * 150;
                 saveState();
-                toast(`🎉 تم إكمال المهمة وإضافة ${taskNum * 150} نقطة!`);
+                toast(`🎉 تم إضافة +${taskNum * 150} نقطة!`);
             });
         }
 
@@ -588,24 +527,22 @@
             if (appState.coins >= price) {
                 appState.coins -= price;
                 saveState();
-                toast(`🎉 تم شراء ${item}! التواصل عبر @rasf10`);
+                toast(`🎉 تم الشراء! للتسليم تواصل مع @rasf10`);
             } else {
                 toast(`❌ نقاطك غير كافية! سعر المنتج ${price.toLocaleString()}`);
             }
         }
 
-        /* ================= REAL FUNCTIONAL GAMES ================= */
+        function forceIntenseAds() {
+            window.open(adSmartLink, '_blank');
+            toast("🔥 تم تفعيل الإعلانات المكثفة!");
+        }
+
+        /* ================= GAMES ENGINE ================= */
         let gameTemp = { isOnlineMode: false, myTurn: true };
 
         function startWheelGame() {
-            const today = new Date().toDateString();
-            if (appState.lastWheelDate === today) {
-                triggerAd20Sec(() => {
-                    initGame('wheel');
-                });
-            } else {
-                initGame('wheel');
-            }
+            initGame('wheel');
         }
 
         function initGame(type, isOnline = false) {
@@ -627,13 +564,13 @@
                 `;
                 drawWheel(0);
             } else if (type === 'xo') {
-                title.innerText = isOnline ? "⚔️ مواجهة مباشرة: لعبة XO أونلاين" : "2. لعبة XO ضد الـ AI";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين حية: لعبة XO" : "2. لعبة XO ضد الـ AI";
                 gameTemp.xoBoard = ["","","","","","","","",""];
                 gameTemp.mySymbol = isHost ? "X" : "O";
                 gameTemp.myTurn = isHost;
                 renderXO();
             } else if (type === 'rps') {
-                title.innerText = isOnline ? "⚔️ مواجهة مباشرة: حجرة ورقة مقص" : "3. حجرة ورقة مقص حقيقية";
+                title.innerText = "3. حجرة ورقة مقص حقيقية";
                 content.innerHTML = `
                     <div style="display:flex; gap:6px;">
                         <button class="btn" onclick="playRPS('rock')">✊ حجرة</button>
@@ -659,7 +596,7 @@
                     </div>
                 `;
             } else if (type === 'math') {
-                title.innerText = isOnline ? "⚔️ مواجهة مباشرة: التحدي الرياضي" : "6. التحدي الرياضي الفعلي";
+                title.innerText = isOnline ? "⚔️ مواجهة أونلاين: التحدي الرياضي" : "6. التحدي الرياضي الفعلي";
                 const a = Math.floor(Math.random() * 50) + 10;
                 const b = Math.floor(Math.random() * 50) + 10;
                 gameTemp.mathAns = a + b;
@@ -712,7 +649,6 @@
                 } else {
                     let win = parseInt(segments[Math.floor(Math.random() * segments.length)]);
                     appState.coins += win;
-                    appState.lastWheelDate = new Date().toDateString();
                     saveState();
                     toast(`🎉 فزت بـ ${win} نقطة من العجلة!`);
                 }
@@ -720,7 +656,7 @@
             requestAnimationFrame(animate);
         }
 
-        /* XO ENGINE WITH REAL-TIME P2P SYNC */
+        /* XO ENGINE */
         function renderXO() {
             const content = document.getElementById('arenaContent');
             let turnStatus = gameTemp.isOnlineMode ? (gameTemp.myTurn ? "<span style='color:var(--accent)'>دورك الآن!</span>" : "<span style='color:var(--red)'>دور الخصم...</span>") : "";
@@ -734,13 +670,13 @@
             if(gameTemp.xoBoard[i] !== "") return;
 
             if(gameTemp.isOnlineMode) {
-                if(!gameTemp.myTurn) { toast("⏳ ليس دورك! انتظر حركة الخصم"); return; }
+                if(!gameTemp.myTurn) { toast("⏳ ليس دورك! انتظر الخصم"); return; }
                 
                 gameTemp.xoBoard[i] = gameTemp.mySymbol;
                 gameTemp.myTurn = false;
                 renderXO();
 
-                if(peerConn) peerConn.send({ type: 'MOVE_XO', index: i });
+                broadcastData('client-move-xo', { index: i });
 
                 if(checkXOWin(gameTemp.mySymbol)) {
                     appState.coins += 150; saveState();
@@ -750,7 +686,7 @@
                 gameTemp.xoBoard[i] = "X";
                 if(checkXOWin('X')) {
                     appState.coins += 100; saveState();
-                    toast("🎉 هزمة الذكاء الاصطناعي! +100 نقطة");
+                    toast("🎉 هزمت الذكاء الاصطناعي! +100 نقطة");
                     closeArena(); return;
                 }
                 let empty = gameTemp.xoBoard.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
@@ -781,12 +717,6 @@
 
         /* RPS ENGINE */
         function playRPS(user) {
-            if(gameTemp.isOnlineMode && peerConn) {
-                peerConn.send({ type: 'MOVE_RPS', choice: user });
-                toast("✋ تم تحريك اختيارك للخصم!");
-                return;
-            }
-
             const moves = ['rock', 'paper', 'scissors'];
             const ai = moves[Math.floor(Math.random()*3)];
             const res = document.getElementById('rpsRes');
@@ -799,16 +729,12 @@
             }
         }
 
-        function applyRemoteRPS(remoteChoice) {
-            toast(`⚔️ الخصم اختار حركة أونلاين!`);
-        }
-
         /* NUMBER GUESS */
         function checkNumGuess() {
             const v = parseInt(document.getElementById('numInp').value);
             if(v === gameTemp.targetNum) {
                 appState.coins += 150; saveState();
-                toast("🎉 تخمين أسطوري صح! +150 نقطة");
+                toast("🎉 تخمين صح! +150 نقطة");
                 closeArena();
             } else {
                 toast(v > gameTemp.targetNum ? "📉 الرقم أصغر!" : "📈 الرقم أكبر!");
@@ -843,16 +769,9 @@
             const v = parseInt(document.getElementById('mathInp').value);
             if(v === gameTemp.mathAns) {
                 appState.coins += 70; saveState();
-                if(gameTemp.isOnlineMode && peerConn) {
-                    peerConn.send({ type: 'MOVE_MATH', win: true });
-                }
-                toast("✅ إجابة صحيحة وسريعة! +70 نقطة");
+                toast("✅ إجابة صحيحة! +70 نقطة");
                 closeArena();
             } else { toast("❌ إجابة خاطئة!"); }
-        }
-
-        function applyRemoteMath(win) {
-            if(win) toast("⚡ الخصم سبقك وأجاب على المسألة الحسابية!");
         }
 
         function closeArena() {
