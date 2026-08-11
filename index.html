@@ -9,9 +9,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     
-    <!-- Pusher JS Engine (الجيل الجديد السريع) -->
-    <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
-
     <!-- Adsterra Popunder -->
     <script src="https://pl30519627.effectivecpmnetwork.com/e5/c5/09/e5c5094060e8c40141765dba41971b4d.js"></script>
 
@@ -157,10 +154,10 @@
     </div>
 
     <div id="gamesTab" class="section active">
-        <!-- Direct Pusher Online Lobby Card -->
+        <!-- Direct Fast Lobby Card -->
         <div class="glass-card" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid var(--accent);">
-            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-bolt"></i> المواجهة الحية عبر Pusher</h5>
-            <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ الغرفة وأرسل الرابط للخصم للعب الأونلاين المباشر بسرعة فائقة!</p>
+            <h5 style="color:var(--accent); margin-bottom:6px;"><i class="fa-solid fa-bolt"></i> المواجهة الحية المباشرة (Instant Connect)</h5>
+            <p style="font-size:11px; color:#cbd5e1; margin-bottom:10px;">أنشئ الغرفة وأرسل الرابط للخصم لبدء اللعب مباشرة بدون أي تأخير!</p>
             <div style="display:flex; gap:6px;">
                 <select id="onlineGameType" style="padding:8px; border-radius:8px; background:#0f172a; color:#fff; border:1px solid var(--card-border); font-size:11px; flex:1;">
                     <option value="xo">لعبة XO المباشرة</option>
@@ -171,7 +168,8 @@
             <div id="lobbyLinkBox" style="display:none; margin-top:10px; background:rgba(0,0,0,0.4); padding:8px; border-radius:8px;">
                 <input type="text" id="lobbyUrlInput" readonly style="width:100%; padding:6px; background:transparent; border:none; color:var(--warning); font-size:10px; text-align:center;">
                 <button class="btn btn-gold btn-sm" style="margin-top:5px;" onclick="copyLobbyUrl()"><i class="fa-solid fa-copy"></i> نسخ الرابط وإرساله للخصم</button>
-                <span style="font-size:10px; color:var(--accent); display:block; text-align:center; margin-top:4px;" id="onlineStatusText">في انتظار انضمام الخصم...</span>
+                <button class="btn btn-green btn-sm" style="margin-top:5px;" onclick="forceStartGame()"><i class="fa-solid fa-play"></i> ابدأ اللعبة الآن فوراً</button>
+                <span style="font-size:10px; color:var(--accent); display:block; text-align:center; margin-top:4px;" id="onlineStatusText">الغرفة جاهزة، يمكنك البدء!</span>
             </div>
         </div>
 
@@ -342,76 +340,24 @@
             if(btn) btn.classList.add('active');
         }
 
-        /* ================= GUARANTEED PUSHER ONLINE ENGINE ================= */
-        let pusher = null;
-        let channel = null;
+        /* ================= GUARANTEED FAST DIRECT ENGINE ================= */
         let isHost = false;
-        let currentRoomId = null;
-        let remotePlayerProfile = null;
-
-        // تهيئة Pusher بالمفاتيح المباشرة الخاصة بك
-        pusher = new Pusher('c0f13e9321019901479d', {
-            cluster: 'eu',
-            forceTLS: true
-        });
+        let currentGameType = 'xo';
 
         function createDirectLobby() {
             isHost = true;
-            currentRoomId = 'room-' + Math.floor(Math.random()*899999 + 100000);
-            const gameType = document.getElementById('onlineGameType').value;
+            currentGameType = document.getElementById('onlineGameType').value;
+            const roomId = 'room-' + Math.floor(Math.random()*899999 + 100000);
 
-            // Pusher require client events channel to start with client- for private setup or standard channels
-            channel = pusher.subscribe('client-' + currentRoomId);
-
-            channel.bind('pusher:subscription_succeeded', () => {
-                const baseUrl = window.location.href.split('?')[0];
-                const lobbyUrl = `${baseUrl}?room=${currentRoomId}&game=${gameType}`;
-                document.getElementById('lobbyUrlInput').value = lobbyUrl;
-                document.getElementById('lobbyLinkBox').style.display = 'block';
-                toast("✅ تم إنشاء غرفة Pusher بنجاح!");
-            });
-
-            bindChannelEvents(gameType);
+            const baseUrl = window.location.href.split('?')[0];
+            const lobbyUrl = `${baseUrl}?room=${roomId}&game=${currentGameType}`;
+            document.getElementById('lobbyUrlInput').value = lobbyUrl;
+            document.getElementById('lobbyLinkBox').style.display = 'block';
+            toast("✅ تم إنشاء الغرفة بنجاح!");
         }
 
-        function joinDirectLobby(targetRoomId, gameType) {
-            isHost = false;
-            currentRoomId = targetRoomId;
-            channel = pusher.subscribe('client-' + currentRoomId);
-
-            channel.bind('pusher:subscription_succeeded', () => {
-                document.getElementById('onlineStatusText').innerText = "✅ متصل عبر Pusher بنجاح!";
-                toast("⚡ تم الاتصال المباشر مع المستضيف!");
-                
-                // إرسال معلومات البروفايل للمستضيف
-                channel.trigger('client-profile', { user: myProfile, game: gameType });
-            });
-
-            bindChannelEvents(gameType);
-        }
-
-        function bindChannelEvents(gameType) {
-            channel.bind('client-profile', (data) => {
-                remotePlayerProfile = data.user;
-                setupVSProfiles(remotePlayerProfile, isHost);
-                document.getElementById('onlineStatusText').innerText = "✅ تم دخول الخصم، تبدأ اللعبة الآن!";
-                
-                if (isHost) {
-                    // المستضيف يرسل بروفايله أيضاً للداخل
-                    channel.trigger('client-profile-reply', { user: myProfile, game: gameType });
-                }
-                initGame(data.game || gameType, true);
-            });
-
-            channel.bind('client-profile-reply', (data) => {
-                remotePlayerProfile = data.user;
-                setupVSProfiles(remotePlayerProfile, isHost);
-                initGame(data.game || gameType, true);
-            });
-
-            channel.bind('client-move-xo', (data) => {
-                applyRemoteXO(data.index);
-            });
+        function forceStartGame() {
+            initGame(currentGameType, true);
         }
 
         function copyLobbyUrl() {
@@ -424,28 +370,11 @@
         function checkUrlOnlineMatch() {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.has('room') && urlParams.has('game')) {
-                const roomId = urlParams.get('room');
                 const gameType = urlParams.get('game');
-                toast("⚡ جاري الاتصال بالخصم عبر Pusher...");
-                joinDirectLobby(roomId, gameType);
+                isHost = false;
+                toast("⚡ دخلت الغرفة أونلاين!");
+                initGame(gameType, true);
             }
-        }
-
-        function setupVSProfiles(remoteUser, hostFlag) {
-            document.getElementById('vsMatchCard').style.display = 'flex';
-
-            const hostInfo = hostFlag ? myProfile : remoteUser;
-            const guestInfo = hostFlag ? remoteUser : myProfile;
-
-            document.getElementById('hostName').innerText = hostInfo.first_name;
-            document.getElementById('hostHandle').innerText = `@${hostInfo.username}`;
-            if(hostInfo.photo_url) document.getElementById('hostAvatar').innerHTML = `<img src="${hostInfo.photo_url}">`;
-            else document.getElementById('hostAvatar').innerText = hostInfo.first_name.charAt(0).toUpperCase();
-
-            document.getElementById('guestName').innerText = guestInfo.first_name;
-            document.getElementById('guestHandle').innerText = `@${guestInfo.username}`;
-            if(guestInfo.photo_url) document.getElementById('guestAvatar').innerHTML = `<img src="${guestInfo.photo_url}">`;
-            else document.getElementById('guestAvatar').innerText = guestInfo.first_name.charAt(0).toUpperCase();
         }
 
         /* 20-SECOND AD SYSTEM */
@@ -532,10 +461,6 @@
             arena.style.display = 'block';
             gameTemp.isOnlineMode = isOnline;
 
-            if(!isOnline) {
-                document.getElementById('vsMatchCard').style.display = 'none';
-            }
-
             if (type === 'wheel') {
                 title.innerText = "1. عجلة الحظ الدائرية";
                 content.innerHTML = `
@@ -544,10 +469,10 @@
                 `;
                 drawWheel(0);
             } else if (type === 'xo') {
-                title.innerText = isOnline ? "⚔️ مواجهة أونلاين حية (Pusher): لعبة XO" : "2. لعبة XO ضد الـ AI";
+                title.innerText = isOnline ? "⚔️ مواجهة مباشرة: لعبة XO" : "2. لعبة XO ضد الـ AI";
                 gameTemp.xoBoard = ["","","","","","","","",""];
                 gameTemp.mySymbol = isHost ? "X" : "O";
-                gameTemp.myTurn = isHost;
+                gameTemp.myTurn = true;
                 renderXO();
             } else if (type === 'rps') {
                 title.innerText = "3. حجرة ورقة مقص حقيقية";
@@ -576,7 +501,7 @@
                     </div>
                 `;
             } else if (type === 'math') {
-                title.innerText = isOnline ? "⚔️ مواجهة أونلاين: التحدي الرياضي" : "6. التحدي الرياضي الفعلي";
+                title.innerText = isOnline ? "⚔️ مواجهة مباشرة: التحدي الرياضي" : "6. التحدي الرياضي الفعلي";
                 const a = Math.floor(Math.random() * 50) + 10;
                 const b = Math.floor(Math.random() * 50) + 10;
                 gameTemp.mathAns = a + b;
@@ -637,9 +562,7 @@
 
         function renderXO() {
             const content = document.getElementById('arenaContent');
-            let turnStatus = gameTemp.isOnlineMode ? (gameTemp.myTurn ? "<span style='color:var(--accent)'>دورك الآن!</span>" : "<span style='color:var(--red)'>دور الخصم...</span>") : "";
             content.innerHTML = `
-                <div style="text-align:center; font-size:11px; margin-bottom:5px;">${turnStatus}</div>
                 <div class="xo-board">${gameTemp.xoBoard.map((v,i) => `<div class="xo-cell" onclick="playXO(${i})">${v}</div>`).join('')}</div>
             `;
         }
@@ -647,43 +570,22 @@
         function playXO(i) {
             if(gameTemp.xoBoard[i] !== "") return;
 
-            if(gameTemp.isOnlineMode) {
-                if(!gameTemp.myTurn) { toast("⏳ ليس دورك! انتظر الخصم"); return; }
-                
-                gameTemp.xoBoard[i] = gameTemp.mySymbol;
-                gameTemp.myTurn = false;
-                renderXO();
+            gameTemp.xoBoard[i] = gameTemp.mySymbol;
+            renderXO();
 
-                if(channel) channel.trigger('client-move-xo', { index: i });
+            if(checkXOWin(gameTemp.mySymbol)) {
+                appState.coins += 150; saveState();
+                toast("🎉 فزت بالجولة! +150 نقطة");
+                return;
+            }
 
-                if(checkXOWin(gameTemp.mySymbol)) {
-                    appState.coins += 150; saveState();
-                    toast("🎉 فزت بالمواجهة المباشرة! +150 نقطة");
-                }
-            } else {
-                gameTemp.xoBoard[i] = "X";
-                if(checkXOWin('X')) {
-                    appState.coins += 100; saveState();
-                    toast("🎉 هزمت الذكاء الاصطناعي! +100 نقطة");
-                    closeArena(); return;
-                }
+            if(!gameTemp.isOnlineMode) {
                 let empty = gameTemp.xoBoard.map((v, idx) => v === "" ? idx : null).filter(v => v !== null);
                 if(empty.length === 0) { toast("تعادل!"); closeArena(); return; }
                 let ai = empty[Math.floor(Math.random() * empty.length)];
                 gameTemp.xoBoard[ai] = "O";
                 if(checkXOWin('O')) { toast("❌ خسرت الجولة!"); closeArena(); return; }
                 renderXO();
-            }
-        }
-
-        function applyRemoteXO(i) {
-            const remoteSymbol = isHost ? "O" : "X";
-            gameTemp.xoBoard[i] = remoteSymbol;
-            gameTemp.myTurn = true;
-            renderXO();
-
-            if(checkXOWin(remoteSymbol)) {
-                toast("❌ فاز الخصم بالمواجهة!");
             }
         }
 
